@@ -1,0 +1,9 @@
+{
+  "package": "com.ascendiacore.compat.fixture",
+  "mixins": [
+    "MixinFixtures$WrapOperationPresent"
+  ],
+  "client": [
+    "MixinFixtures$ShadowFieldMissing"
+  ]
+}
