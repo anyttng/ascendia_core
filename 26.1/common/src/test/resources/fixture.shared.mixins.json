@@ -1,8 +1,0 @@
-{
-  "package": "com.ascendiacore.compat.fixture.shared.mixin",
-  "plugin": "com.ascendiacore.compat.fixture.shared.FixtureSharedPlugin",
-  "mixins": [
-    "FixtureSharedFirstMixin",
-    "FixtureSharedSecondMixin"
-  ]
-}

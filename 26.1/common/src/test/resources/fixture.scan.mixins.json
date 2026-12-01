@@ -1,5 +1,0 @@
-{
-  "package": "com.ascendiacore.compat.fixture.scan.mixin",
-  "plugin": "com.ascendiacore.compat.fixture.scan.FixtureScanPlugin",
-  "client": []
-}

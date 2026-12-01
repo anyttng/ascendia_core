@@ -28,16 +28,20 @@ dependencies {
     compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
 }
 
-def sharedSources = rootProject.file('../common/src')
+def sharedSources = ['common', 'bridge'].collect { rootProject.file("../$it/src") }
 
 sourceSets {
     main {
-        java.srcDir "$sharedSources/main/java"
-        resources.srcDir "$sharedSources/main/resources"
+        sharedSources.each { shared ->
+            java.srcDir "$shared/main/java"
+            resources.srcDir "$shared/main/resources"
+        }
     }
     test {
-        java.srcDir "$sharedSources/test/java"
-        resources.srcDir "$sharedSources/test/resources"
+        sharedSources.each { shared ->
+            java.srcDir "$shared/test/java"
+            resources.srcDir "$shared/test/resources"
+        }
     }
 }
 

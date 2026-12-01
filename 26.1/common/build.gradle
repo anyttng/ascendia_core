@@ -28,6 +28,23 @@ dependencies {
     compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
 }
 
+def sharedSources = ['common', 'bridge'].collect { rootProject.file("../$it/src") }
+
+sourceSets {
+    main {
+        sharedSources.each { shared ->
+            java.srcDir "$shared/main/java"
+            resources.srcDir "$shared/main/resources"
+        }
+    }
+    test {
+        sharedSources.each { shared ->
+            java.srcDir "$shared/test/java"
+            resources.srcDir "$shared/test/resources"
+        }
+    }
+}
+
 neoForge.addModdingDependenciesTo(sourceSets.test)
 
 dependencies {
@@ -43,7 +60,7 @@ dependencies {
 def compatIndexDir = layout.buildDirectory.dir('generated/compat-index')
 def compatIndex = tasks.register('compatIndex') {
     def classesDir = sourceSets.main.java.classesDirectory
-    def compatConfigs = fileTree('src/main/resources') { include 'ascendia_core.compat.*.mixins.json' }
+    def compatConfigs = files(sourceSets.main.resources.srcDirs).asFileTree.matching { include 'ascendia_core.compat.*.mixins.json' }
     def outputDir = compatIndexDir
     inputs.dir(classesDir)
     inputs.files(compatConfigs)
@@ -81,7 +98,7 @@ test {
     workingDir = layout.buildDirectory.dir('test-run').get().asFile
     doFirst { workingDir.mkdirs() }
     systemProperty 'ascendia_core.reports', layout.buildDirectory.dir('reports').get().asFile.absolutePath
-    systemProperty 'ascendia_core.repoRoot', rootDir.absolutePath
+    systemProperty 'ascendia_core.repoRoot', rootProject.file('..').absolutePath
 }
 
 tasks.withType(JavaCompile).configureEach {
