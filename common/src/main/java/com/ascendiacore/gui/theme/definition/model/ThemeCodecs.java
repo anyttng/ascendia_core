@@ -1,5 +1,7 @@
 package com.ascendiacore.gui.theme.definition.model;
 
+import java.util.HexFormat;
+
 import com.ascendiacore.AscendiaCore;
 import com.ascendiacore.gui.widget.panel.model.FillKind;
 import com.ascendiacore.gui.widget.panel.model.FillStyle;
@@ -50,9 +52,14 @@ public final class ThemeCodecs {
     private static final String HANDLE_HOVER_KEY = "handle_hover";
     private static final String HANDLE_DISABLED_KEY = "handle_disabled";
     private static final String HOVER_LABEL_KEY = "hover_label";
+    private static final String HEX_PREFIX = "#";
+    private static final int RGB_DIGITS = 6;
+    private static final int ARGB_DIGITS = 8;
+    private static final int OPAQUE_ALPHA = 0xFF000000;
     private static final String TRACK_LIGHT_KEY = "track_light";
 
-    public static final Codec<Integer> COLOR = Codec.withAlternative(ExtraCodecs.STRING_RGB_COLOR, ExtraCodecs.STRING_ARGB_COLOR);
+    public static final Codec<Integer> COLOR = Codec.withAlternative(
+            Codec.STRING.comapFlatMap(ThemeCodecs::toColor, ThemeCodecs::toHexColor), ExtraCodecs.ARGB_COLOR_CODEC);
 
     public static final Codec<FillKind> SURFACE = Codec.STRING.comapFlatMap(ThemeCodecs::toSurface, ThemeCodecs::toSurfaceKey);
 
@@ -109,6 +116,24 @@ public final class ThemeCodecs {
             .apply(instance, ProgressBarStyle::new));
 
     private ThemeCodecs() {
+    }
+
+    private static DataResult<Integer> toColor(String text) {
+        int digitCount = text.length() - HEX_PREFIX.length();
+        if (!text.startsWith(HEX_PREFIX) || (digitCount != RGB_DIGITS && digitCount != ARGB_DIGITS)) {
+            return DataResult.error(() -> "Hex color must be #RRGGBB or #AARRGGBB: " + text);
+        }
+        try {
+            int value = (int) HexFormat.fromHexDigitsToLong(text, HEX_PREFIX.length(), text.length());
+            return DataResult.success(digitCount == RGB_DIGITS ? OPAQUE_ALPHA | value : value);
+        } catch (NumberFormatException invalid) {
+            return DataResult.error(() -> "Invalid hex color: " + text);
+        }
+    }
+
+    private static String toHexColor(int color) {
+        boolean isOpaque = (color & OPAQUE_ALPHA) == OPAQUE_ALPHA;
+        return HEX_PREFIX + HexFormat.of().toHexDigits(color, isOpaque ? RGB_DIGITS : ARGB_DIGITS);
     }
 
     private static DataResult<FillKind> toSurface(String key) {
