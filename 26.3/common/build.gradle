@@ -28,22 +28,7 @@ dependencies {
     compileOnly "io.github.llamalad7:mixinextras-common:${mixinextras_version}"
 }
 
-def sharedSources = ['common/src', 'game-bridge/src', 'game-bridge/26.1+'].collect { rootProject.file("../$it") }
-
-sourceSets {
-    main {
-        sharedSources.each { shared ->
-            java.srcDir "$shared/main/java"
-            resources.srcDir "$shared/main/resources"
-        }
-    }
-    test {
-        sharedSources.each { shared ->
-            java.srcDir "$shared/test/java"
-            resources.srcDir "$shared/test/resources"
-        }
-    }
-}
+apply from: rootProject.file('../line-sources.gradle')
 
 neoForge.addModdingDependenciesTo(sourceSets.test)
 
