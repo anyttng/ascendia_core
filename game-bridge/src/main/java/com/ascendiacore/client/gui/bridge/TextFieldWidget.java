@@ -1,34 +1,30 @@
 package com.ascendiacore.client.gui.bridge;
 
+import org.jspecify.annotations.Nullable;
+
+import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.geometry.Rect;
 import com.ascendiacore.gui.widget.textfield.TextField;
 import com.ascendiacore.gui.widget.textfield.model.TextFieldStyle;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 public final class TextFieldWidget extends GameEditBox {
     private final TextField field;
-    private final Font font;
     private final ComponentTooltip tooltip;
     private int maxCharacterCount;
     private boolean isEditable = true;
 
     public TextFieldWidget(TextField field) {
-        this(field, Minecraft.getInstance().font);
-    }
-
-    private TextFieldWidget(TextField field, Font font) {
-        super(font, field.getTextLeft(), field.getTextTop(), field.getTextRoomPixels(), field.getTextHeightPixels(), field.getNarration());
+        super(Minecraft.getInstance().font, field.getTextLeft(), field.getTextTop(), field.getTextRoomPixels(),
+                field.getTextHeightPixels(), field.getNarration());
         this.field = field;
-        this.font = font;
         this.tooltip = new ComponentTooltip(this, field);
         TextFieldStyle style = field.getStyle();
         setBordered(false);
         setTextColor(style.textColor());
         setTextColorUneditable(style.disabledTextColor());
-        setTextShadow(style.hasTextShadow());
+        showTextShadow(style.hasTextShadow());
         followField();
         setResponder(field::edited);
     }
@@ -68,26 +64,18 @@ public final class TextFieldWidget extends GameEditBox {
     }
 
     @Override
-    protected void drawWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected boolean tryDrawField(Canvas canvas, int pointerX, int pointerY) {
         followField();
         if (!field.isVisible()) {
-            return;
+            return false;
         }
-        boolean isPointerShown = graphics.containsPointInScissor(mouseX, mouseY);
-        field.draw(new GameCanvas(graphics, font),
-                isPointerShown ? mouseX : ComponentWidget.OUTSIDE, isPointerShown ? mouseY : ComponentWidget.OUTSIDE);
-        extractTextInWindow(graphics, mouseX, mouseY, partialTick);
+        field.draw(canvas, pointerX, pointerY);
+        return true;
     }
 
-    private void extractTextInWindow(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        Rect window = field.getWindow();
-        if (window == null) {
-            drawEditBox(graphics, mouseX, mouseY, partialTick);
-            return;
-        }
-        graphics.enableScissor(window.x(), window.y(), window.getRight(), window.getBottom());
-        drawEditBox(graphics, mouseX, mouseY, partialTick);
-        graphics.disableScissor();
+    @Override
+    protected @Nullable Rect getTextWindow() {
+        return field.getWindow();
     }
 
     @Override

@@ -26,4 +26,11 @@ public abstract class GameScreen extends Screen {
         ComponentPath path = getCurrentFocusPath();
         return path != null && path.leafComponent() instanceof EditBox box && box.canConsumeInput();
     }
+
+    static void clearCurrentScreenFocus() {
+        Screen screen = Minecraft.getInstance().gui.screen();
+        if (screen != null) {
+            screen.clearFocus();
+        }
+    }
 }

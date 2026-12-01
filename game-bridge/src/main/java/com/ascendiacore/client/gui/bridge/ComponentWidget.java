@@ -4,22 +4,20 @@ import org.jspecify.annotations.Nullable;
 
 import com.ascendiacore.gui.base.component.ComponentHost;
 import com.ascendiacore.gui.base.component.GuiComponent;
+import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.input.KeyInput;
+import com.ascendiacore.gui.base.input.PointerInput;
+import com.ascendiacore.gui.base.input.TextInput;
+import com.ascendiacore.gui.base.input.WheelInput;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
-import net.minecraft.client.input.CharacterEvent;
-import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
 public final class ComponentWidget extends GameWidget implements ComponentHost {
-    static final int OUTSIDE = Integer.MIN_VALUE;
-
     private final GuiComponent component;
     private final ComponentTooltip tooltip;
 
@@ -57,7 +55,7 @@ public final class ComponentWidget extends GameWidget implements ComponentHost {
 
     @Override
     public void clickSound() {
-        playButtonClickSound(Minecraft.getInstance().getSoundManager());
+        playClickSound();
     }
 
     @Override
@@ -72,25 +70,21 @@ public final class ComponentWidget extends GameWidget implements ComponentHost {
     }
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+    protected boolean tryPressPointer(PointerInput input) {
         placeComponent();
-        boolean isTaken = component.tryPressPointer(GameInput.toPointerInput(event));
-        if (isTaken && !shouldTakeFocusAfterInteraction()) {
-            clearScreenFocus();
-        }
-        return isTaken;
+        return component.tryPressPointer(input);
     }
 
     @Override
-    public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+    protected boolean tryDragPointer(PointerInput input) {
         placeComponent();
-        return component.tryDragPointer(GameInput.toPointerInput(event));
+        return component.tryDragPointer(input);
     }
 
     @Override
-    public boolean mouseReleased(MouseButtonEvent event) {
+    protected boolean tryReleasePointer(PointerInput input) {
         placeComponent();
-        boolean isTaken = component.tryReleasePointer(GameInput.toPointerInput(event));
+        boolean isTaken = component.tryReleasePointer(input);
         if (!component.isTakingFocusOnPress()) {
             clearScreenFocus();
         }
@@ -98,32 +92,30 @@ public final class ComponentWidget extends GameWidget implements ComponentHost {
     }
 
     @Override
-    public boolean mouseScrolled(double x, double y, double scrollX, double scrollY) {
+    protected boolean tryScrollWheel(WheelInput input) {
         placeComponent();
-        return component.tryScrollWheel(GameInput.toWheelInput(x, y, scrollY));
+        return component.tryScrollWheel(input);
     }
 
     @Override
-    public boolean shouldTakeFocusAfterInteraction() {
+    protected boolean tryPressKey(KeyInput input) {
+        return component.tryPressKey(input);
+    }
+
+    @Override
+    protected boolean tryTypeText(TextInput input) {
+        return component.tryTypeText(input);
+    }
+
+    @Override
+    protected boolean isKeepingFocusAfterPress() {
         return component.isTakingFocusOnPress() || component.isFollowingDrag();
     }
 
     @Override
-    public boolean keyPressed(KeyEvent event) {
-        return component.tryPressKey(GameInput.toKeyInput(event));
-    }
-
-    @Override
-    public boolean charTyped(CharacterEvent event) {
-        return component.tryTypeText(GameInput.toTextInput(event));
-    }
-
-    @Override
-    protected void drawWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    protected void drawComponent(Canvas canvas, int pointerX, int pointerY) {
         placeComponent();
-        boolean isPointerShown = graphics.containsPointInScissor(mouseX, mouseY);
-        component.draw(new GameCanvas(graphics, Minecraft.getInstance().font),
-                isPointerShown ? mouseX : OUTSIDE, isPointerShown ? mouseY : OUTSIDE);
+        component.draw(canvas, pointerX, pointerY);
     }
 
     @Override

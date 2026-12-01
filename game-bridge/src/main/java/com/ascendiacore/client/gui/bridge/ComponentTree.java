@@ -6,13 +6,13 @@ import java.util.function.Consumer;
 import org.jspecify.annotations.Nullable;
 
 import com.ascendiacore.gui.base.component.GuiComponent;
+import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.draw.TextMetrics;
 import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.layout.Container;
 import com.ascendiacore.gui.widget.textfield.TextField;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.narration.NarratableEntry;
@@ -104,7 +104,7 @@ public final class ComponentTree implements LayoutElement {
     private record Mount(AbstractWidget widget, Runnable follow) {
     }
 
-    private final class FrameStart extends AbstractWidget {
+    private final class FrameStart extends GameWidget {
         private FrameStart() {
             super(0, 0, 0, 0, Component.empty());
         }
@@ -120,7 +120,7 @@ public final class ComponentTree implements LayoutElement {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void drawComponent(Canvas canvas, int pointerX, int pointerY) {
             arrange();
         }
 

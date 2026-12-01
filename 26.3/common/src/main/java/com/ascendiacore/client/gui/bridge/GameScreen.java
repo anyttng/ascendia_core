@@ -23,4 +23,11 @@ public abstract class GameScreen extends Screen {
     protected boolean isTakingTypedKeys() {
         return isInputCaptured();
     }
+
+    static void clearCurrentScreenFocus() {
+        Screen screen = Minecraft.getInstance().gui.screen();
+        if (screen != null) {
+            screen.clearFocus();
+        }
+    }
 }

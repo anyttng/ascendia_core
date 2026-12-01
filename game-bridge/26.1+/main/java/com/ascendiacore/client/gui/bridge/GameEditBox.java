@@ -2,6 +2,10 @@ package com.ascendiacore.client.gui.bridge;
 
 import org.jspecify.annotations.Nullable;
 
+import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.geometry.Rect;
+
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
@@ -23,7 +27,11 @@ public abstract class GameEditBox extends EditBox {
 
     @Override
     public final void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        drawWidget(graphics, mouseX, mouseY, partialTick);
+        boolean isPointerShown = graphics.containsPointInScissor(mouseX, mouseY);
+        if (tryDrawField(new GameCanvas(graphics, Minecraft.getInstance().font),
+                isPointerShown ? mouseX : GameWidget.OUTSIDE, isPointerShown ? mouseY : GameWidget.OUTSIDE)) {
+            drawTextInWindow(graphics, mouseX, mouseY, partialTick);
+        }
         boolean isShowing = isShowingTooltip();
         if (isShowing && (isHovered() || isFocused())) {
             beforeShowTooltip(mouseX, mouseY);
@@ -31,13 +39,26 @@ public abstract class GameEditBox extends EditBox {
         super.setTooltip(isShowing ? shownTooltip : null);
     }
 
-    protected final void drawEditBox(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
-    }
+    protected abstract boolean tryDrawField(Canvas canvas, int pointerX, int pointerY);
 
-    protected abstract void drawWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick);
+    protected abstract @Nullable Rect getTextWindow();
 
     protected abstract boolean isShowingTooltip();
 
     protected abstract void beforeShowTooltip(int mouseX, int mouseY);
+
+    protected final void showTextShadow(boolean isShown) {
+        setTextShadow(isShown);
+    }
+
+    private void drawTextInWindow(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        Rect window = getTextWindow();
+        if (window == null) {
+            super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+            return;
+        }
+        graphics.enableScissor(window.x(), window.y(), window.getRight(), window.getBottom());
+        super.extractWidgetRenderState(graphics, mouseX, mouseY, partialTick);
+        graphics.disableScissor();
+    }
 }

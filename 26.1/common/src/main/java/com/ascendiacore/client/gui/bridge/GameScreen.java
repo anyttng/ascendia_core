@@ -30,4 +30,11 @@ public abstract class GameScreen extends Screen {
         return path instanceof ComponentPath.Leaf leaf && leaf.component() instanceof EditBox box
                 && box.canConsumeInput();
     }
+
+    static void clearCurrentScreenFocus() {
+        Screen screen = Minecraft.getInstance().screen;
+        if (screen != null) {
+            screen.clearFocus();
+        }
+    }
 }
