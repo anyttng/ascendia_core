@@ -1,0 +1,29 @@
+package com.ascendiacore.client.gui.bridge;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
+import net.minecraft.network.chat.Component;
+
+public abstract class GameScreen extends Screen {
+    protected GameScreen(Component title) {
+        super(title);
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (Minecraft.getInstance().options.keyInventory.matches(event) && tryPressInventoryKey()) {
+            return true;
+        }
+        return super.keyPressed(event);
+    }
+
+    protected abstract boolean tryPressInventoryKey();
+
+    protected boolean isTakingTypedKeys() {
+        ComponentPath path = getCurrentFocusPath();
+        return path != null && path.leafComponent() instanceof EditBox box && box.canConsumeInput();
+    }
+}

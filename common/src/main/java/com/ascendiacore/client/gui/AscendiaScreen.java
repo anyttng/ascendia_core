@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.OptionalInt;
 
 import com.ascendiacore.client.gui.bridge.ComponentTree;
+import com.ascendiacore.client.gui.bridge.GameScreen;
 import com.ascendiacore.gui.base.property.Value;
 import com.ascendiacore.gui.theme.Theme;
 import com.ascendiacore.gui.theme.Themes;
@@ -12,14 +13,9 @@ import com.ascendiacore.gui.widget.panel.model.FillKind;
 import com.ascendiacore.gui.widget.tabrow.TabRow;
 import com.ascendiacore.gui.widget.tabrow.model.TabContent;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 
-public abstract class AscendiaScreen extends Screen {
+public abstract class AscendiaScreen extends GameScreen {
     private final String themeId;
     private final int panelWidthPixels;
     private final int panelHeightPixels;
@@ -84,17 +80,12 @@ public abstract class AscendiaScreen extends Screen {
     protected abstract void fillPanel(Panel panel);
 
     @Override
-    public boolean keyPressed(KeyEvent event) {
-        if (!isInputCaptured() && Minecraft.getInstance().options.keyInventory.matches(event)) {
-            this.onClose();
-            return true;
+    protected boolean tryPressInventoryKey() {
+        if (isTakingTypedKeys()) {
+            return false;
         }
-        return super.keyPressed(event);
-    }
-
-    private boolean isInputCaptured() {
-        ComponentPath path = getCurrentFocusPath();
-        return path != null && path.leafComponent() instanceof EditBox box && box.canConsumeInput();
+        this.onClose();
+        return true;
     }
 
     @Override
