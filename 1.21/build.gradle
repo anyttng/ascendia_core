@@ -1,0 +1,163 @@
+plugins {
+    id 'base'
+    id 'idea'
+    id 'net.ltgt.errorprone' apply false
+}
+
+subprojects {
+    pluginManager.withPlugin('java') {
+        pluginManager.apply('net.ltgt.errorprone')
+
+        dependencies {
+            errorprone "com.google.errorprone:error_prone_core:${errorprone_version}"
+            errorprone "com.uber.nullaway:nullaway:${nullaway_version}"
+        }
+
+        tasks.withType(JavaCompile).configureEach {
+            options.compilerArgs += ['-Xlint:all,-deprecation,-processing,-classfile,-serial,-try', '-Werror']
+            options.errorprone.excludedPaths = '.*/mixin/.*'
+            options.errorprone.disable('InlineFormatString')
+            if (name == 'compileJava') {
+                options.errorprone.error('NullAway')
+                options.errorprone.option('NullAway:AnnotatedPackages', 'com.ascendiacore')
+            } else {
+                options.errorprone.disable('NullAway')
+            }
+        }
+    }
+}
+
+evaluationDependsOnChildren()
+
+def modId = 'ascendia_core'
+def shellId = "${modId}_bundle"
+def modVersion = ascendia_core_version
+def buildSuffix = findProperty("${modId}_build")
+def withBuildSuffix = { baseVersion -> buildSuffix ? "${baseVersion}-${buildSuffix}" : baseVersion }
+def shellVersion = withBuildSuffix(modVersion)
+def modLicense = mod_license
+def modGroup = mod_group_id
+
+def neoforgeJar = project(':neoforge').tasks.named('jar', Jar)
+def fabricJar = project(':fabric').tasks.named('remapJar', AbstractArchiveTask)
+def neoforgeJarName = neoforgeJar.get().archiveFileName.get()
+def fabricJarName = fabricJar.get().archiveFileName.get()
+def neoforgePath = "META-INF/jarjar/${neoforgeJarName}"
+def fabricPath = "META-INF/jars/${fabricJarName}"
+
+// Stored entries are the point: the shell deflates each nested jar as one stream. Nest the loader jars as built,
+// deflated entry by entry, and the shell has nothing left to pack.
+def storedLoaderJars = tasks.register('storedLoaderJars') {
+    def outputDir = layout.buildDirectory.dir('shell-parts')
+    def sources = [
+            (neoforgePath): neoforgeJar.flatMap { it.archiveFile },
+            (fabricPath)  : fabricJar.flatMap { it.archiveFile }]
+    inputs.files(sources.values())
+    inputs.property('paths', sources.keySet().toList())
+    outputs.dir(outputDir)
+
+    doLast {
+        def root = outputDir.get().asFile
+        // A jar left from an earlier version would ride into the shell beside the current one.
+        root.deleteDir()
+        sources.each { path, source ->
+            def target = new File(root, path)
+            target.parentFile.mkdirs()
+            new java.util.zip.ZipFile(source.get().asFile).withCloseable { zip ->
+                new java.util.zip.ZipOutputStream(target.newOutputStream()).withCloseable { out ->
+                    zip.entries().each { entry ->
+                        def bytes = entry.directory ? new byte[0] : zip.getInputStream(entry).withCloseable { it.bytes }
+                        def crc = new java.util.zip.CRC32()
+                        crc.update(bytes)
+                        def copy = new java.util.zip.ZipEntry(entry.name)
+                        copy.time = entry.time
+                        copy.method = java.util.zip.ZipEntry.STORED
+                        copy.size = bytes.length
+                        copy.compressedSize = bytes.length
+                        copy.crc = crc.value
+                        out.putNextEntry(copy)
+                        out.write(bytes)
+                        out.closeEntry()
+                    }
+                }
+            }
+        }
+    }
+}
+
+def shellMetadata = tasks.register('shellMetadata') {
+    def outputDir = layout.buildDirectory.dir('shell')
+    def neoforgeRange = "[${neo_version},)"
+    def minecraftRange = minecraft_version_range
+    def fabricLoaderRange = ">=${fabric_loader_version}"
+    def minecraftVersion = minecraft_version
+    inputs.property('version', shellVersion)
+    inputs.property('neoforgePath', neoforgePath)
+    inputs.property('fabricPath', fabricPath)
+    inputs.property('neoforgeRange', neoforgeRange)
+    inputs.property('minecraftRange', minecraftRange)
+    inputs.property('fabricLoaderRange', fabricLoaderRange)
+    inputs.property('minecraftVersion', minecraftVersion)
+    outputs.dir(outputDir)
+
+    doLast {
+        def root = outputDir.get().asFile
+
+        // FML 4 refuses a mods.toml without modLoader; lowcodefml is its loader for a mod that runs no code.
+        new File(root, 'META-INF').mkdirs()
+        new File(root, 'META-INF/neoforge.mods.toml').text = """\
+modLoader="lowcodefml"
+loaderVersion="[4,)"
+license="${modLicense}"
+
+[[mods]]
+modId="${shellId}"
+version="${shellVersion}"
+displayName="Ascendia: Core (NeoForge and Fabric)"
+description='''Carries the NeoForge and Fabric builds of Ascendia: Core; each loader loads its own.'''
+
+[[dependencies.${shellId}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neoforgeRange}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${shellId}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraftRange}"
+    ordering="NONE"
+    side="BOTH"
+"""
+
+        new File(root, 'META-INF/jarjar').mkdirs()
+        new File(root, 'META-INF/jarjar/metadata.json').text = groovy.json.JsonOutput.prettyPrint(
+                groovy.json.JsonOutput.toJson([jars: [[
+                        identifier  : [group: modGroup, artifact: "${modId}-neoforge"],
+                        version     : [range: "[${shellVersion},)", artifactVersion: shellVersion],
+                        path        : neoforgePath,
+                        isObfuscated: false]]]))
+
+        new File(root, 'fabric.mod.json').text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson([
+                schemaVersion: 1,
+                id           : shellId,
+                version      : shellVersion,
+                name         : 'Ascendia: Core (NeoForge and Fabric)',
+                description  : 'Carries the NeoForge and Fabric builds of Ascendia: Core; each loader loads its own.',
+                license      : modLicense,
+                environment  : '*',
+                depends      : [fabricloader: fabricLoaderRange, minecraft: minecraftVersion],
+                jars         : [[file: fabricPath]]]))
+    }
+}
+
+tasks.register('modJar', Jar) {
+    archiveFileName = "${modId}-${withBuildSuffix("${modVersion}+mc${minecraft_version}")}.jar"
+    destinationDirectory = layout.buildDirectory.dir('libs')
+    // FML names the shell's module after this; left to the file name it would be derived from the version string.
+    manifest.attributes('Automatic-Module-Name': shellId)
+
+    from(shellMetadata)
+    from(storedLoaderJars)
+}
