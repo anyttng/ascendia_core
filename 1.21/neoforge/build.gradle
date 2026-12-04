@@ -79,6 +79,9 @@ dependencies {
 }
 
 sourceSets.test.java.srcDir '../common/src/loaderTest/java'
+project(':common').lineSourceRoots.each { root ->
+    sourceSets.test.java.srcDir new File(root, 'loaderTest/java')
+}
 
 test {
     useJUnitPlatform()
