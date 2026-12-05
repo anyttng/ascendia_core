@@ -9,9 +9,11 @@ import com.ascendiacore.gui.base.input.TextInput;
 import com.ascendiacore.gui.base.input.WheelInput;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.network.chat.Component;
 
 public abstract class GameWidget extends AbstractWidget {
@@ -39,6 +41,11 @@ public abstract class GameWidget extends AbstractWidget {
             beforeShowTooltip(mouseX, mouseY);
         }
         super.setTooltip(isShowing ? shownTooltip : null);
+    }
+
+    @Override
+    public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent navigationEvent) {
+        return isActive() ? super.nextFocusPath(navigationEvent) : null;
     }
 
     @Override
