@@ -14,6 +14,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import com.ascendiacore.client.gui.bridge.GameText;
 import com.ascendiacore.gui.base.component.model.AlertColors;
 import com.ascendiacore.gui.base.component.model.LevelColors;
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
@@ -246,10 +247,10 @@ class HintTest {
 
     private static List<Segment> segments(Component hint) {
         List<Segment> segments = new ArrayList<>();
-        hint.visit((style, text) -> {
+        GameText.visitStyled(hint, (style, text) -> {
             segments.add(new Segment(text, style));
             return Optional.empty();
-        }, Style.EMPTY);
+        });
         return segments;
     }
 

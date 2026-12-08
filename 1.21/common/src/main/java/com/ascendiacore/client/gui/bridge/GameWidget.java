@@ -13,6 +13,7 @@ import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.network.chat.Component;
 
@@ -41,6 +42,11 @@ public abstract class GameWidget extends AbstractWidget {
             beforeShowTooltip(mouseX, mouseY);
         }
         super.setTooltip(isShowing ? shownTooltip : null);
+    }
+
+    @Override
+    public final NarratableEntry.NarrationPriority narrationPriority() {
+        return isNarrated() ? super.narrationPriority() : NarratableEntry.NarrationPriority.NONE;
     }
 
     @Override
@@ -110,6 +116,10 @@ public abstract class GameWidget extends AbstractWidget {
 
     protected boolean isShowingTooltip() {
         return false;
+    }
+
+    protected boolean isNarrated() {
+        return true;
     }
 
     protected void beforeShowTooltip(int mouseX, int mouseY) {
