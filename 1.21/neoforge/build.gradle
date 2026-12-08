@@ -83,6 +83,13 @@ project(':common').lineSourceRoots.each { root ->
     sourceSets.test.java.srcDir new File(root, 'loaderTest/java')
 }
 
+project(':common').lineSourceRoots.each { root ->
+    sourceSets.main.java.srcDir new File(root, 'neoforge/main/java')
+    sourceSets.main.resources.srcDir new File(root, 'neoforge/main/resources')
+    sourceSets.test.java.srcDir new File(root, 'neoforge/test/java')
+    sourceSets.test.resources.srcDir new File(root, 'neoforge/test/resources')
+}
+
 test {
     useJUnitPlatform()
     filter {
@@ -105,6 +112,7 @@ var generateModMetadata = tasks.register("generateModMetadata", ProcessResources
     inputs.properties replaceProperties
     expand replaceProperties
     from "src/main/templates"
+    from project(':common').lineSourceRoots.collect { root -> new File(root, 'neoforge/main/templates') }
     into "build/generated/sources/modMetadata"
 }
 sourceSets.main.resources.srcDir generateModMetadata
