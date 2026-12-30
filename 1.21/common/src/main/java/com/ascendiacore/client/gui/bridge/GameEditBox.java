@@ -6,10 +6,12 @@ import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.geometry.Rect;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
 import net.minecraft.network.chat.Component;
 
 public abstract class GameEditBox extends EditBox {
@@ -37,6 +39,16 @@ public abstract class GameEditBox extends EditBox {
             beforeShowTooltip(mouseX, mouseY);
         }
         super.setTooltip(isShowing ? shownTooltip : null);
+    }
+
+    @Override
+    public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent navigationEvent) {
+        return isActive() ? super.nextFocusPath(navigationEvent) : null;
+    }
+
+    @Override
+    protected final boolean clicked(double mouseX, double mouseY) {
+        return isActive() && isMouseOver(mouseX, mouseY);
     }
 
     protected abstract boolean tryDrawField(Canvas canvas, int pointerX, int pointerY);

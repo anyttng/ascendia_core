@@ -22,16 +22,16 @@ final class TooltipRule {
         Font font = minecraft.font;
         int widthPixels = Tooltip.splitTooltip(minecraft, text).stream().mapToInt(font::width).max().orElse(0);
         MutableComponent stretched = Component.empty();
-        text.visit((style, segment) -> {
+        GameText.visitStyled(text, (style, segment) -> {
             String shown = isRule(style, segment) ? rule(font, style, widthPixels) : segment;
             stretched.append(Component.literal(shown).withStyle(style));
             return Optional.empty();
-        }, Style.EMPTY);
+        });
         return stretched;
     }
 
     private static boolean hasRule(Component text) {
-        return text.visit((style, segment) -> isRule(style, segment) ? Optional.of(segment) : Optional.empty(), Style.EMPTY)
+        return GameText.visitStyled(text, (style, segment) -> isRule(style, segment) ? Optional.of(segment) : Optional.empty())
                 .isPresent();
     }
 

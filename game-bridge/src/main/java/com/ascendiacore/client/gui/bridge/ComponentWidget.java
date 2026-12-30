@@ -11,7 +11,6 @@ import com.ascendiacore.gui.base.input.TextInput;
 import com.ascendiacore.gui.base.input.WheelInput;
 
 import net.minecraft.client.gui.ComponentPath;
-import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
@@ -49,8 +48,8 @@ public final class ComponentWidget extends GameWidget implements ComponentHost {
     }
 
     @Override
-    public NarratableEntry.NarrationPriority narrationPriority() {
-        return isActive() ? super.narrationPriority() : NarratableEntry.NarrationPriority.NONE;
+    protected boolean isNarrated() {
+        return isActive();
     }
 
     @Override

@@ -10,4 +10,18 @@ Most mods that use it carry it inside their own file. Download it yourself only 
 
 ## Building
 
-`./gradlew modJar` builds one jar for NeoForge and Fabric into `build/libs`.
+Each folder named after a Minecraft version builds on its own, with NeoForge and Fabric in one jar:
+
+```
+cd 26.4
+./gradlew modJar
+```
+
+The jar lands in that folder's `build/libs/`.
+
+One file for every 26.x version is packed from the jars of those folders, so build them first:
+
+```
+cd bundle
+./gradlew jar
+```

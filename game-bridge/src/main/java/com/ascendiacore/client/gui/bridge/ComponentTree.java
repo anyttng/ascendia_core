@@ -15,7 +15,6 @@ import com.ascendiacore.gui.widget.textfield.TextField;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.layouts.LayoutElement;
-import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.network.chat.Component;
 
@@ -115,8 +114,8 @@ public final class ComponentTree implements LayoutElement {
         }
 
         @Override
-        public NarratableEntry.NarrationPriority narrationPriority() {
-            return NarratableEntry.NarrationPriority.NONE;
+        protected boolean isNarrated() {
+            return false;
         }
 
         @Override
