@@ -3,6 +3,7 @@ package com.ascendiacore.gui.theme.definition.model;
 import com.ascendiacore.gui.widget.progressbar.model.ProgressBarStyle;
 import com.ascendiacore.gui.widget.scrollbar.model.ScrollbarStyle;
 import com.ascendiacore.gui.widget.slider.model.SliderStyle;
+import com.ascendiacore.gui.widget.slot.model.SlotStyle;
 import com.ascendiacore.gui.widget.tabrow.model.TabRowStyle;
 import com.ascendiacore.gui.widget.toggleswitch.model.ToggleSwitchStyle;
 import com.mojang.serialization.Codec;
@@ -21,7 +22,8 @@ public record ThemeDefinition(
         ToggleSwitchStyle toggleSwitch,
         SliderStyle slider,
         TabRowStyle tabRow,
-        ProgressBarStyle progressBar) {
+        ProgressBarStyle progressBar,
+        SlotStyle slot) {
     private static final String ROLES_KEY = "roles";
     private static final String BUTTON_KEY = "button";
     private static final String PANEL_KEY = "panel";
@@ -35,6 +37,7 @@ public record ThemeDefinition(
     private static final String SLIDER_KEY = "slider";
     private static final String TAB_ROW_KEY = "tab_row";
     private static final String PROGRESS_BAR_KEY = "progress_bar";
+    private static final String SLOT_KEY = "slot";
 
     public static final Codec<ThemeDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ColorRoles.CODEC.fieldOf(ROLES_KEY).forGetter(ThemeDefinition::roles),
@@ -49,6 +52,7 @@ public record ThemeDefinition(
             ThemeCodecs.TOGGLE_SWITCH.fieldOf(TOGGLE_SWITCH_KEY).forGetter(ThemeDefinition::toggleSwitch),
             ThemeCodecs.SLIDER.fieldOf(SLIDER_KEY).forGetter(ThemeDefinition::slider),
             ThemeCodecs.TAB_ROW.fieldOf(TAB_ROW_KEY).forGetter(ThemeDefinition::tabRow),
-            ThemeCodecs.PROGRESS_BAR.fieldOf(PROGRESS_BAR_KEY).forGetter(ThemeDefinition::progressBar))
+            ThemeCodecs.PROGRESS_BAR.fieldOf(PROGRESS_BAR_KEY).forGetter(ThemeDefinition::progressBar),
+            ThemeCodecs.SLOT.fieldOf(SLOT_KEY).forGetter(ThemeDefinition::slot))
             .apply(instance, ThemeDefinition::new));
 }

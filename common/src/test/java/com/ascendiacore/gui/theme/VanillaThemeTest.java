@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import com.ascendiacore.gui.widget.list.model.RowStyle;
 import com.ascendiacore.gui.widget.panel.model.FillKind;
+import com.ascendiacore.gui.widget.slot.model.SlotStyle;
 
 class VanillaThemeTest {
     private static final int WHITE = 0xFFFFFFFF;
@@ -74,6 +75,11 @@ class VanillaThemeTest {
         assertEquals("minecraft:widget/slider_handle", THEME.slider().handle());
         assertEquals("minecraft:widget/slider_handle_highlighted", THEME.slider().handleHover());
         assertEquals(OWN_SPRITES + "slider/handle_disabled", THEME.slider().handleDisabled());
+    }
+
+    @Test
+    void slotDrawsWithTheGamesSpriteAndItsHighlight() {
+        assertEquals(new SlotStyle("minecraft:container/slot", 0x80FFFFFF), THEME.slot());
     }
 
     @Test

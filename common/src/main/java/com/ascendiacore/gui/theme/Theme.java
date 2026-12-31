@@ -9,6 +9,7 @@ import com.ascendiacore.gui.widget.panel.model.PanelStyle;
 import com.ascendiacore.gui.widget.progressbar.model.ProgressBarStyle;
 import com.ascendiacore.gui.widget.scrollbar.model.ScrollbarStyle;
 import com.ascendiacore.gui.widget.slider.model.SliderStyle;
+import com.ascendiacore.gui.widget.slot.model.SlotStyle;
 import com.ascendiacore.gui.widget.tabrow.model.TabRowStyle;
 import com.ascendiacore.gui.widget.textfield.model.TextFieldStyle;
 import com.ascendiacore.gui.widget.toggleswitch.model.ToggleSwitchStyle;
@@ -26,5 +27,6 @@ public record Theme(
         ToggleSwitchStyle toggleSwitch,
         SliderStyle slider,
         TabRowStyle tabRow,
-        ProgressBarStyle progressBar) {
+        ProgressBarStyle progressBar,
+        SlotStyle slot) {
 }

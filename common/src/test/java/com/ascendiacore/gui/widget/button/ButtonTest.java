@@ -294,6 +294,10 @@ class ButtonTest {
         }
 
         @Override
+        public void overlay(int x, int y, int widthPixels, int heightPixels, int color) {
+        }
+
+        @Override
         public void text(Component text, int x, int y, int color, boolean hasShadow) {
             texts.add(new Text(x, y, color, hasShadow));
         }

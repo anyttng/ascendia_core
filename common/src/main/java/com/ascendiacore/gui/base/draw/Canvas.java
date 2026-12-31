@@ -10,6 +10,8 @@ public interface Canvas extends TextMetrics {
 
     void fill(int x, int y, int widthPixels, int heightPixels, int color);
 
+    void overlay(int x, int y, int widthPixels, int heightPixels, int color);
+
     void text(Component text, int x, int y, int color, boolean hasShadow);
 
     void item(ItemStack stack, int x, int y);

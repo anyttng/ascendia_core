@@ -5,6 +5,8 @@ import net.minecraft.world.item.ItemStack;
 @FunctionalInterface
 public interface Icon {
     int SIZE_PIXELS = 16;
+    Icon EMPTY = (canvas, x, y) -> {
+    };
 
     void draw(Canvas canvas, int x, int y);
 

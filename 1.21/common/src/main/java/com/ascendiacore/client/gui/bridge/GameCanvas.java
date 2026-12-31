@@ -10,6 +10,7 @@ import com.ascendiacore.gui.base.draw.Canvas;
 import net.minecraft.Util;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
@@ -44,6 +45,11 @@ public final class GameCanvas implements Canvas {
     @Override
     public void fill(int x, int y, int widthPixels, int heightPixels, int color) {
         graphics.fill(x, y, x + widthPixels, y + heightPixels, color);
+    }
+
+    @Override
+    public void overlay(int x, int y, int widthPixels, int heightPixels, int color) {
+        graphics.fill(RenderType.guiOverlay(), x, y, x + widthPixels, y + heightPixels, color);
     }
 
     @Override

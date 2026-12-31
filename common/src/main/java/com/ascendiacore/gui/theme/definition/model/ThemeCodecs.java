@@ -9,6 +9,7 @@ import com.ascendiacore.gui.widget.panel.model.FrameStyle;
 import com.ascendiacore.gui.widget.progressbar.model.ProgressBarStyle;
 import com.ascendiacore.gui.widget.scrollbar.model.ScrollbarStyle;
 import com.ascendiacore.gui.widget.slider.model.SliderStyle;
+import com.ascendiacore.gui.widget.slot.model.SlotStyle;
 import com.ascendiacore.gui.widget.tabrow.model.TabRowStyle;
 import com.ascendiacore.gui.widget.toggleswitch.model.ToggleSwitchStyle;
 import com.mojang.serialization.Codec;
@@ -114,6 +115,11 @@ public final class ThemeCodecs {
             Codec.STRING.fieldOf(TRACK_LIGHT_KEY).forGetter(ProgressBarStyle::trackLight),
             Codec.STRING.optionalFieldOf(FILL_KEY, SHARED_PROGRESS_BAR_FILL).forGetter(ProgressBarStyle::fill))
             .apply(instance, ProgressBarStyle::new));
+
+    public static final Codec<SlotStyle> SLOT = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.STRING.fieldOf(SPRITE_KEY).forGetter(SlotStyle::sprite),
+            COLOR.fieldOf(HOVER_KEY).forGetter(SlotStyle::hoverColor))
+            .apply(instance, SlotStyle::new));
 
     private ThemeCodecs() {
     }

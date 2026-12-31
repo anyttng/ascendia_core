@@ -24,6 +24,7 @@ public final class RecordingCanvas implements Canvas {
     private final List<Sprite> sprites = new ArrayList<>();
     private final List<Tint> tints = new ArrayList<>();
     private final List<Fill> fills = new ArrayList<>();
+    private final List<Fill> overlays = new ArrayList<>();
     private final List<Text> texts = new ArrayList<>();
     private final List<Rect> clips = new ArrayList<>();
     private int textWidthPixels;
@@ -54,6 +55,10 @@ public final class RecordingCanvas implements Canvas {
         return fills;
     }
 
+    public List<Fill> overlays() {
+        return overlays;
+    }
+
     public List<Text> texts() {
         return texts;
     }
@@ -76,6 +81,11 @@ public final class RecordingCanvas implements Canvas {
     @Override
     public void fill(int x, int y, int widthPixels, int heightPixels, int color) {
         fills.add(new Fill(x, y, widthPixels, heightPixels, color));
+    }
+
+    @Override
+    public void overlay(int x, int y, int widthPixels, int heightPixels, int color) {
+        overlays.add(new Fill(x, y, widthPixels, heightPixels, color));
     }
 
     @Override

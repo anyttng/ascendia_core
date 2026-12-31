@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import com.ascendiacore.gui.theme.definition.model.ThemeCodecs;
 import com.ascendiacore.gui.widget.list.model.RowStyle;
 import com.ascendiacore.gui.widget.panel.model.FillKind;
+import com.ascendiacore.gui.widget.slot.model.SlotStyle;
 
 class BookThemeTest {
     private static final int PARCHMENT = 0xFFFBF3DF;
@@ -27,6 +28,7 @@ class BookThemeTest {
     private static final int DARK_RED = 0xFFAA0000;
     private static final int PALE_LEATHER = 0xFFE9D7B4;
     private static final int WHITE = 0xFFFFFFFF;
+    private static final int FAINT_WHITE = 0x66FFFFFF;
     private static final String OWN_SPRITES = "ascendia_core:theme/book/";
     private static final Theme THEME = TestThemes.BOOK;
 
@@ -59,6 +61,11 @@ class BookThemeTest {
         assertEquals(OWN_SPRITES + "progress_bar/track", THEME.progressBar().track());
         assertEquals(OWN_SPRITES + "progress_bar/track_light", THEME.progressBar().trackLight());
         assertEquals(ThemeCodecs.SHARED_PROGRESS_BAR_FILL, THEME.progressBar().fill());
+    }
+
+    @Test
+    void slotDrawsOurOwnSpriteAndLightensUnderThePointer() {
+        assertEquals(new SlotStyle(OWN_SPRITES + "slot/normal", FAINT_WHITE), THEME.slot());
     }
 
     @Test

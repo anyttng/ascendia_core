@@ -325,6 +325,10 @@ class GuiComponentTest {
         }
 
         @Override
+        public void overlay(int x, int y, int widthPixels, int heightPixels, int color) {
+        }
+
+        @Override
         public void text(Component text, int x, int y, int color, boolean hasShadow) {
         }
 

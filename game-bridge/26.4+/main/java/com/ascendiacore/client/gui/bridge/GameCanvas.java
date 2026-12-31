@@ -40,6 +40,11 @@ public final class GameCanvas implements Canvas {
     }
 
     @Override
+    public void overlay(int x, int y, int widthPixels, int heightPixels, int color) {
+        fill(x, y, widthPixels, heightPixels, color);
+    }
+
+    @Override
     public void text(Component text, int x, int y, int color, boolean hasShadow) {
         graphics.text(font, text, x, y, color, hasShadow);
     }
