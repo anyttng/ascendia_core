@@ -93,5 +93,9 @@
   "slot": {
     "sprite": "minecraft:container/slot",
     "hover": "#80FFFFFF"
+  },
+  "divider": {
+    "plain": "ascendia_core:theme/vanilla/divider/plain",
+    "capped": "ascendia_core:theme/vanilla/divider/capped"
   }
 }

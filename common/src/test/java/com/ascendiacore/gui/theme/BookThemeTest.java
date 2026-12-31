@@ -10,6 +10,7 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 import com.ascendiacore.gui.theme.definition.model.ThemeCodecs;
+import com.ascendiacore.gui.widget.divider.model.DividerStyle;
 import com.ascendiacore.gui.widget.list.model.RowStyle;
 import com.ascendiacore.gui.widget.panel.model.FillKind;
 import com.ascendiacore.gui.widget.slot.model.SlotStyle;
@@ -61,6 +62,11 @@ class BookThemeTest {
         assertEquals(OWN_SPRITES + "progress_bar/track", THEME.progressBar().track());
         assertEquals(OWN_SPRITES + "progress_bar/track_light", THEME.progressBar().trackLight());
         assertEquals(ThemeCodecs.SHARED_PROGRESS_BAR_FILL, THEME.progressBar().fill());
+    }
+
+    @Test
+    void dividerDrawsOurOwnTwoSprites() {
+        assertEquals(new DividerStyle(OWN_SPRITES + "divider/plain", OWN_SPRITES + "divider/capped"), THEME.divider());
     }
 
     @Test

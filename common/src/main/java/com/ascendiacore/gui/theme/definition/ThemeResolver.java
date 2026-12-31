@@ -34,7 +34,8 @@ public final class ThemeResolver {
                 inset(definition.inset(), roles), link(definition.link(), roles),
                 list(definition.list(), definition.button().surface(), roles), definition.scrollbar(),
                 tooltip(definition.tooltip(), roles), textField(definition.textField(), roles), definition.toggleSwitch(),
-                definition.slider(), definition.tabRow(), definition.progressBar(), definition.slot());
+                definition.slider(), definition.tabRow(), definition.progressBar(), definition.slot(),
+                definition.divider());
     }
 
     private static ButtonStyle button(ButtonSection section, ColorRoles roles) {

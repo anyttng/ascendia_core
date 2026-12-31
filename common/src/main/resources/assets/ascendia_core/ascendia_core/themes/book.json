@@ -87,5 +87,9 @@
   "slot": {
     "sprite": "ascendia_core:theme/book/slot/normal",
     "hover": "#66FFFFFF"
+  },
+  "divider": {
+    "plain": "ascendia_core:theme/book/divider/plain",
+    "capped": "ascendia_core:theme/book/divider/capped"
   }
 }

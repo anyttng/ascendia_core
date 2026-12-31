@@ -1,5 +1,6 @@
 package com.ascendiacore.gui.theme.definition.model;
 
+import com.ascendiacore.gui.widget.divider.model.DividerStyle;
 import com.ascendiacore.gui.widget.progressbar.model.ProgressBarStyle;
 import com.ascendiacore.gui.widget.scrollbar.model.ScrollbarStyle;
 import com.ascendiacore.gui.widget.slider.model.SliderStyle;
@@ -23,7 +24,8 @@ public record ThemeDefinition(
         SliderStyle slider,
         TabRowStyle tabRow,
         ProgressBarStyle progressBar,
-        SlotStyle slot) {
+        SlotStyle slot,
+        DividerStyle divider) {
     private static final String ROLES_KEY = "roles";
     private static final String BUTTON_KEY = "button";
     private static final String PANEL_KEY = "panel";
@@ -38,6 +40,7 @@ public record ThemeDefinition(
     private static final String TAB_ROW_KEY = "tab_row";
     private static final String PROGRESS_BAR_KEY = "progress_bar";
     private static final String SLOT_KEY = "slot";
+    private static final String DIVIDER_KEY = "divider";
 
     public static final Codec<ThemeDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ColorRoles.CODEC.fieldOf(ROLES_KEY).forGetter(ThemeDefinition::roles),
@@ -53,6 +56,7 @@ public record ThemeDefinition(
             ThemeCodecs.SLIDER.fieldOf(SLIDER_KEY).forGetter(ThemeDefinition::slider),
             ThemeCodecs.TAB_ROW.fieldOf(TAB_ROW_KEY).forGetter(ThemeDefinition::tabRow),
             ThemeCodecs.PROGRESS_BAR.fieldOf(PROGRESS_BAR_KEY).forGetter(ThemeDefinition::progressBar),
-            ThemeCodecs.SLOT.fieldOf(SLOT_KEY).forGetter(ThemeDefinition::slot))
+            ThemeCodecs.SLOT.fieldOf(SLOT_KEY).forGetter(ThemeDefinition::slot),
+            ThemeCodecs.DIVIDER.fieldOf(DIVIDER_KEY).forGetter(ThemeDefinition::divider))
             .apply(instance, ThemeDefinition::new));
 }

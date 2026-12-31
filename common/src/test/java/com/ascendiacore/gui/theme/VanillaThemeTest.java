@@ -9,6 +9,7 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import com.ascendiacore.gui.widget.divider.model.DividerStyle;
 import com.ascendiacore.gui.widget.list.model.RowStyle;
 import com.ascendiacore.gui.widget.panel.model.FillKind;
 import com.ascendiacore.gui.widget.slot.model.SlotStyle;
@@ -75,6 +76,11 @@ class VanillaThemeTest {
         assertEquals("minecraft:widget/slider_handle", THEME.slider().handle());
         assertEquals("minecraft:widget/slider_handle_highlighted", THEME.slider().handleHover());
         assertEquals(OWN_SPRITES + "slider/handle_disabled", THEME.slider().handleDisabled());
+    }
+
+    @Test
+    void dividerSpritesAreOurOwnSinceTheGameHasNone() {
+        assertEquals(new DividerStyle(OWN_SPRITES + "divider/plain", OWN_SPRITES + "divider/capped"), THEME.divider());
     }
 
     @Test

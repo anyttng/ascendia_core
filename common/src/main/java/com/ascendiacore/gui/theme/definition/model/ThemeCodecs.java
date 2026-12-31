@@ -3,6 +3,7 @@ package com.ascendiacore.gui.theme.definition.model;
 import java.util.HexFormat;
 
 import com.ascendiacore.AscendiaCore;
+import com.ascendiacore.gui.widget.divider.model.DividerStyle;
 import com.ascendiacore.gui.widget.panel.model.FillKind;
 import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.panel.model.FrameStyle;
@@ -58,6 +59,8 @@ public final class ThemeCodecs {
     private static final int ARGB_DIGITS = 8;
     private static final int OPAQUE_ALPHA = 0xFF000000;
     private static final String TRACK_LIGHT_KEY = "track_light";
+    private static final String PLAIN_KEY = "plain";
+    private static final String CAPPED_KEY = "capped";
 
     public static final Codec<Integer> COLOR = Codec.withAlternative(
             Codec.STRING.comapFlatMap(ThemeCodecs::toColor, ThemeCodecs::toHexColor), ExtraCodecs.ARGB_COLOR_CODEC);
@@ -120,6 +123,11 @@ public final class ThemeCodecs {
             Codec.STRING.fieldOf(SPRITE_KEY).forGetter(SlotStyle::sprite),
             COLOR.fieldOf(HOVER_KEY).forGetter(SlotStyle::hoverColor))
             .apply(instance, SlotStyle::new));
+
+    public static final Codec<DividerStyle> DIVIDER = RecordCodecBuilder.create(instance -> instance.group(
+            Codec.STRING.fieldOf(PLAIN_KEY).forGetter(DividerStyle::plain),
+            Codec.STRING.fieldOf(CAPPED_KEY).forGetter(DividerStyle::capped))
+            .apply(instance, DividerStyle::new));
 
     private ThemeCodecs() {
     }
