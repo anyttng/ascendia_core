@@ -10,7 +10,6 @@ import java.util.function.Predicate;
 import com.ascendiacore.compat.ClassFiles.Loaded;
 import com.ascendiacore.compat.InjectionPoints.Selection;
 
-import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.Type;
 import org.objectweb.asm.tree.AnnotationNode;
 import org.objectweb.asm.tree.ClassNode;
