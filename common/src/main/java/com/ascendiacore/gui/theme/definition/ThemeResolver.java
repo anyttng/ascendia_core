@@ -4,6 +4,7 @@ import com.ascendiacore.gui.base.component.model.AlertColors;
 import com.ascendiacore.gui.base.component.model.LevelColors;
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
 import com.ascendiacore.gui.theme.Theme;
+import com.ascendiacore.gui.theme.definition.model.BookWindowSection;
 import com.ascendiacore.gui.theme.definition.model.ButtonSection;
 import com.ascendiacore.gui.theme.definition.model.ColorRoles;
 import com.ascendiacore.gui.theme.definition.model.InsetSection;
@@ -13,6 +14,7 @@ import com.ascendiacore.gui.theme.definition.model.PanelSection;
 import com.ascendiacore.gui.theme.definition.model.TextFieldSection;
 import com.ascendiacore.gui.theme.definition.model.ThemeDefinition;
 import com.ascendiacore.gui.theme.definition.model.TooltipSection;
+import com.ascendiacore.gui.widget.book.model.BookWindowStyle;
 import com.ascendiacore.gui.widget.button.model.ButtonStyle;
 import com.ascendiacore.gui.widget.link.model.LinkColors;
 import com.ascendiacore.gui.widget.link.model.LinkStyle;
@@ -35,7 +37,7 @@ public final class ThemeResolver {
                 list(definition.list(), definition.button().surface(), roles), definition.scrollbar(),
                 tooltip(definition.tooltip(), roles), textField(definition.textField(), roles), definition.toggleSwitch(),
                 definition.slider(), definition.tabRow(), definition.progressBar(), definition.slot(),
-                definition.divider());
+                definition.divider(), bookWindow(definition.bookWindow(), roles));
     }
 
     private static ButtonStyle button(ButtonSection section, ColorRoles roles) {
@@ -49,6 +51,11 @@ public final class ThemeResolver {
     private static PanelStyle panel(PanelSection section, ColorRoles roles) {
         Fills base = section.surface().map(kind -> textOnSprite(roles.getSurface(kind))).orElse(roles.getSurfaces());
         return new PanelStyle(section.frame(), section.fills().applyTo(base));
+    }
+
+    private static BookWindowStyle bookWindow(BookWindowSection section, ColorRoles roles) {
+        return new BookWindowStyle(section.leftThick(), section.rightThick(), section.leftFew(), section.rightFew(),
+                section.leftOne(), section.rightOne(), section.journal(), textOn(roles.getSurface(section.surface())));
     }
 
     private static Fills textOnSprite(FillStyle surface) {

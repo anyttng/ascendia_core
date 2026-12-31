@@ -25,7 +25,8 @@ public record ThemeDefinition(
         TabRowStyle tabRow,
         ProgressBarStyle progressBar,
         SlotStyle slot,
-        DividerStyle divider) {
+        DividerStyle divider,
+        BookWindowSection bookWindow) {
     private static final String ROLES_KEY = "roles";
     private static final String BUTTON_KEY = "button";
     private static final String PANEL_KEY = "panel";
@@ -41,6 +42,7 @@ public record ThemeDefinition(
     private static final String PROGRESS_BAR_KEY = "progress_bar";
     private static final String SLOT_KEY = "slot";
     private static final String DIVIDER_KEY = "divider";
+    private static final String BOOK_WINDOW_KEY = "book_window";
 
     public static final Codec<ThemeDefinition> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ColorRoles.CODEC.fieldOf(ROLES_KEY).forGetter(ThemeDefinition::roles),
@@ -57,6 +59,7 @@ public record ThemeDefinition(
             ThemeCodecs.TAB_ROW.fieldOf(TAB_ROW_KEY).forGetter(ThemeDefinition::tabRow),
             ThemeCodecs.PROGRESS_BAR.fieldOf(PROGRESS_BAR_KEY).forGetter(ThemeDefinition::progressBar),
             ThemeCodecs.SLOT.fieldOf(SLOT_KEY).forGetter(ThemeDefinition::slot),
-            ThemeCodecs.DIVIDER.fieldOf(DIVIDER_KEY).forGetter(ThemeDefinition::divider))
+            ThemeCodecs.DIVIDER.fieldOf(DIVIDER_KEY).forGetter(ThemeDefinition::divider),
+            BookWindowSection.CODEC.optionalFieldOf(BOOK_WINDOW_KEY, BookWindowSection.SHARED).forGetter(ThemeDefinition::bookWindow))
             .apply(instance, ThemeDefinition::new));
 }

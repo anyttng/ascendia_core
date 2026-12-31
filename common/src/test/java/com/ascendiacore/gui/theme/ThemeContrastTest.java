@@ -3,10 +3,17 @@ package com.ascendiacore.gui.theme;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 import java.util.Optional;
+
+import javax.imageio.ImageIO;
 
 import org.junit.jupiter.api.Test;
 
@@ -40,6 +47,7 @@ class ThemeContrastTest {
     private static final int CHANNEL_MAX = 0xFF;
     private static final int RED_SHIFT = 16;
     private static final int GREEN_SHIFT = 8;
+    private static final String SPRITE_ROOT = "/assets/ascendia_core/textures/gui/sprites/";
     private static final int RGB_MASK = 0xFFFFFF;
 
     @Test
@@ -57,6 +65,17 @@ class ThemeContrastTest {
     void blackOnWhiteIsTheFullRatioAndAColorOnItselfIsOne() {
         assertEquals(21.0, contrastRatio(0xFF000000, 0xFFFFFFFF), 0.001);
         assertEquals(1.0, contrastRatio(0xFF8B8B8B, 0xFF8B8B8B), 0.001);
+    }
+
+    private static int readCenterColor(String sprite) {
+        URL file = Objects.requireNonNull(ThemeContrastTest.class.getResource(
+                SPRITE_ROOT + sprite.substring(sprite.indexOf(':') + 1) + ".png"), sprite);
+        try {
+            BufferedImage image = ImageIO.read(file);
+            return image.getRGB(image.getWidth() / 2, image.getHeight() / 2);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     private static double contrastRatio(int ink, int fill) {
@@ -103,6 +122,7 @@ class ThemeContrastTest {
             measureList(definition.list(), definition.button().surface());
             measureTooltip(definition.tooltip());
             measureTextField(definition.textField());
+            measureBookWindow();
         }
 
         private void measureRoles() {
@@ -188,6 +208,17 @@ class ThemeContrastTest {
             section.text().ifPresent(ink -> measureText("text_field.text", ink, fill));
             section.disabledText().ifPresent(ink -> measureMuted("text_field.disabled_text", ink, fill));
             section.placeholder().ifPresent(ink -> measureMuted("text_field.placeholder", ink, fill));
+        }
+
+        private void measureBookWindow() {
+            FillStyle page = theme.bookWindow().page();
+            LinkColors link = theme.link().getColors(definition.bookWindow().surface());
+            int fill = readCenterColor(theme.bookWindow().journal());
+            measureText("book_window.text", page.ink(), fill);
+            measureMuted("book_window.muted", page.mutedInk(), fill);
+            measureText("book_window.error", page.errorInk(), fill);
+            measureText("book_window.link", link.normal(), fill);
+            measureText("book_window.link_hover", link.hover(), fill);
         }
 
         private void measureText(String name, int ink, int fill) {

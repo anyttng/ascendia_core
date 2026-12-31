@@ -1,6 +1,7 @@
 package com.ascendiacore.gui.theme;
 
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
+import com.ascendiacore.gui.widget.book.model.BookWindowStyle;
 import com.ascendiacore.gui.widget.button.model.ButtonStyle;
 import com.ascendiacore.gui.widget.divider.model.DividerStyle;
 import com.ascendiacore.gui.widget.link.model.LinkStyle;
@@ -30,5 +31,6 @@ public record Theme(
         TabRowStyle tabRow,
         ProgressBarStyle progressBar,
         SlotStyle slot,
-        DividerStyle divider) {
+        DividerStyle divider,
+        BookWindowStyle bookWindow) {
 }

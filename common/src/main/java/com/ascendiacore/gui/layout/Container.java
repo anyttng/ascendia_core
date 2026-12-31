@@ -11,6 +11,7 @@ import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.layout.model.Align;
 import com.ascendiacore.gui.layout.model.Axis;
 import com.ascendiacore.gui.layout.model.Length;
+import com.ascendiacore.gui.layout.model.Padding;
 
 import net.minecraft.network.chat.Component;
 
@@ -21,7 +22,7 @@ public abstract class Container extends GuiComponent {
     private final Axis axis;
     private final List<Slot> slots = new ArrayList<>();
     private int gapPixels;
-    private int paddingPixels;
+    private Padding padding = Padding.NONE;
     private Align align = Align.STRETCH;
 
     protected Container(Axis axis) {
@@ -42,7 +43,11 @@ public abstract class Container extends GuiComponent {
     }
 
     public void setPaddingPixels(int paddingPixels) {
-        this.paddingPixels = paddingPixels;
+        setPadding(Padding.all(paddingPixels));
+    }
+
+    public void setPadding(Padding padding) {
+        this.padding = padding;
     }
 
     public void setAlign(Align align) {
@@ -85,8 +90,8 @@ public abstract class Container extends GuiComponent {
     public void layout(TextMetrics metrics) {
         List<Slot> shown = getShownSlots();
         List<Size> naturals = shown.stream().map(slot -> slot.component().naturalSize(metrics)).toList();
-        int[] lengthsPixels = Distribution.sizes(axis.along(getWidthPixels(), getHeightPixels()) - 2 * paddingPixels, gapPixels, toItems(shown, naturals));
-        int offsetPixels = paddingPixels;
+        int[] lengthsPixels = Distribution.sizes(getRoomAlongPixels(), gapPixels, toItems(shown, naturals));
+        int offsetPixels = axis.along(padding.leftPixels(), padding.topPixels());
         for (int index = 0; index < shown.size(); index++) {
             GuiComponent child = shown.get(index).component();
             place(child, offsetPixels, lengthsPixels[index], naturals.get(index));
@@ -100,14 +105,14 @@ public abstract class Container extends GuiComponent {
     @Override
     public Size naturalSize(TextMetrics metrics) {
         List<Slot> shown = getShownSlots();
-        int alongPixels = gapPixels * Math.max(shown.size() - 1, 0) + 2 * paddingPixels;
+        int alongPixels = gapPixels * Math.max(shown.size() - 1, 0) + axis.along(padding.widthPixels(), padding.heightPixels());
         int acrossPixels = 0;
         for (Slot slot : shown) {
             Size natural = slot.component().naturalSize(metrics);
             alongPixels += Distribution.preferredSize(toItem(slot, natural));
             acrossPixels = Math.max(acrossPixels, axis.across(natural.widthPixels(), natural.heightPixels()));
         }
-        acrossPixels += 2 * paddingPixels;
+        acrossPixels += axis.across(padding.widthPixels(), padding.heightPixels());
         return new Size(axis.horizontal(alongPixels, acrossPixels), axis.vertical(alongPixels, acrossPixels));
     }
 
@@ -150,15 +155,19 @@ public abstract class Container extends GuiComponent {
     }
 
     private void place(GuiComponent child, int offsetPixels, int lengthPixels, Size natural) {
-        int roomPixels = axis.across(getWidthPixels(), getHeightPixels()) - 2 * paddingPixels;
+        int roomPixels = axis.across(getWidthPixels() - padding.widthPixels(), getHeightPixels() - padding.heightPixels());
         int breadthPixels = align == Align.STRETCH ? roomPixels : axis.across(natural.widthPixels(), natural.heightPixels());
-        int shiftPixels = paddingPixels + switch (align) {
+        int shiftPixels = axis.across(padding.leftPixels(), padding.topPixels()) + switch (align) {
             case START, STRETCH -> 0;
             case CENTER -> (roomPixels - breadthPixels) / 2;
             case END -> roomPixels - breadthPixels;
         };
         child.setPosition(getX() + axis.horizontal(offsetPixels, shiftPixels), getY() + axis.vertical(offsetPixels, shiftPixels));
         child.setSize(axis.horizontal(lengthPixels, breadthPixels), axis.vertical(lengthPixels, breadthPixels));
+    }
+
+    private int getRoomAlongPixels() {
+        return axis.along(getWidthPixels() - padding.widthPixels(), getHeightPixels() - padding.heightPixels());
     }
 
     private List<Slot> getShownSlots() {

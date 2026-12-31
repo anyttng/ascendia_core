@@ -11,6 +11,7 @@ import com.ascendiacore.gui.base.draw.TextMetrics;
 import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.layout.model.Align;
 import com.ascendiacore.gui.layout.model.Length;
+import com.ascendiacore.gui.layout.model.Padding;
 
 class ContainerLayoutTest {
     private static final TextMetrics NO_TEXT = text -> 0;
@@ -102,6 +103,23 @@ class ContainerLayoutTest {
         row.add(box, Length.fill());
         row.layout(NO_TEXT);
         assertEquals(new Bounds(LEFT + 5, TOP + 5, 90, 20), Bounds.of(box));
+    }
+
+    @Test
+    void paddingOfEachSideTakesItsOwnRoom() {
+        Padding padding = new Padding(1, 2, 3, 4);
+        Row row = row(100, 30);
+        row.setPadding(padding);
+        Column column = new Column();
+        column.setPosition(LEFT, TOP);
+        column.setSize(100, 30);
+        column.setPadding(padding);
+        for (OpenContainer container : List.of(row, column)) {
+            Box box = new Box(20, 10);
+            container.add(box, Length.fill());
+            container.layout(NO_TEXT);
+            assertEquals(new Bounds(LEFT + 1, TOP + 2, 96, 24), Bounds.of(box));
+        }
     }
 
     @Test
