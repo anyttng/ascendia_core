@@ -14,6 +14,7 @@ public final class TextFieldWidget extends GameEditBox {
     private final ComponentTooltip tooltip;
     private int maxCharacterCount;
     private boolean isEditable = true;
+    private boolean isFollowingField;
 
     public TextFieldWidget(TextField field) {
         super(Minecraft.getInstance().font, field.getTextLeft(), field.getTextTop(), field.getTextRoomPixels(),
@@ -26,7 +27,7 @@ public final class TextFieldWidget extends GameEditBox {
         setTextColorUneditable(style.disabledTextColor());
         showTextShadow(style.hasTextShadow());
         followField();
-        setResponder(field::edited);
+        setResponder(this::reportPlayerEdit);
     }
 
     @Override
@@ -89,6 +90,32 @@ public final class TextFieldWidget extends GameEditBox {
     }
 
     void followComponent() {
+        follow(this::fitToField);
+    }
+
+    private void followField() {
+        follow(() -> {
+            fitToField();
+            takeFieldState();
+        });
+    }
+
+    private void follow(Runnable change) {
+        isFollowingField = true;
+        try {
+            change.run();
+        } finally {
+            isFollowingField = false;
+        }
+    }
+
+    private void reportPlayerEdit(String value) {
+        if (!isFollowingField) {
+            field.edited(value);
+        }
+    }
+
+    private void fitToField() {
         int widthBeforePixels = getWidth();
         setRectangle(field.getTextRoomPixels(), field.getTextHeightPixels(), field.getTextLeft(), field.getTextTop());
         if (getWidth() != widthBeforePixels) {
@@ -100,8 +127,7 @@ public final class TextFieldWidget extends GameEditBox {
         moveCursorTo(getCursorPosition(), true);
     }
 
-    private void followField() {
-        followComponent();
+    private void takeFieldState() {
         if (maxCharacterCount != field.getMaxCharacterCount()) {
             maxCharacterCount = field.getMaxCharacterCount();
             setMaxLength(maxCharacterCount);
