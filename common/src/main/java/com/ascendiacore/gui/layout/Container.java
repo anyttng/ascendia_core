@@ -2,6 +2,7 @@ package com.ascendiacore.gui.layout;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.Canvas;
@@ -81,6 +82,12 @@ public abstract class Container extends GuiComponent {
             }
         }
         return mounted;
+    }
+
+    @Override
+    public Optional<GuiComponent> findTabStop() {
+        Optional<GuiComponent> own = isMountingItself() ? super.findTabStop() : Optional.empty();
+        return own.or(() -> slots.stream().flatMap(slot -> slot.component().findTabStop().stream()).findFirst());
     }
 
     public boolean areFieldsValid() {

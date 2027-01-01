@@ -1,6 +1,7 @@
 package com.ascendiacore.client.gui.bridge;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.Consumer;
 
 import org.jspecify.annotations.Nullable;
@@ -71,6 +72,13 @@ public final class ComponentTree implements LayoutElement {
         mounted.forEach(mount -> widgetVisitor.accept(mount.widget()));
     }
 
+    public Optional<AbstractWidget> findTabStop(GuiComponent part) {
+        return part.findTabStop().flatMap(tabStop -> mounted.stream()
+                .filter(mount -> mount.component().equals(tabStop))
+                .map(Mount::widget)
+                .findFirst());
+    }
+
     public static AbstractWidget toWidget(GuiComponent component) {
         return mount(component).widget();
     }
@@ -78,10 +86,10 @@ public final class ComponentTree implements LayoutElement {
     private static Mount mount(GuiComponent component) {
         if (component instanceof TextField field) {
             TextFieldWidget widget = new TextFieldWidget(field);
-            return new Mount(widget, widget::followComponent);
+            return new Mount(component, widget, widget::followComponent);
         }
         ComponentWidget widget = new ComponentWidget(component);
-        return new Mount(widget, widget::followComponent);
+        return new Mount(component, widget, widget::followComponent);
     }
 
     private void arrange() {
@@ -100,7 +108,7 @@ public final class ComponentTree implements LayoutElement {
         return new GameTextMetrics(Minecraft.getInstance().font);
     }
 
-    private record Mount(AbstractWidget widget, Runnable follow) {
+    private record Mount(GuiComponent component, AbstractWidget widget, Runnable follow) {
     }
 
     private final class FrameStart extends GameWidget {

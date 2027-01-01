@@ -1,5 +1,7 @@
 package com.ascendiacore.gui.base.component;
 
+import java.util.Optional;
+
 import org.jspecify.annotations.Nullable;
 
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
@@ -168,6 +170,10 @@ public abstract class GuiComponent {
 
     public boolean isTabStop() {
         return true;
+    }
+
+    public Optional<GuiComponent> findTabStop() {
+        return isTakingInput() && isTabStop() ? Optional.of(this) : Optional.empty();
     }
 
     public boolean isContaining(double pointX, double pointY) {

@@ -3,8 +3,11 @@ package com.ascendiacore.client.gui;
 import java.util.List;
 import java.util.OptionalInt;
 
+import org.jspecify.annotations.Nullable;
+
 import com.ascendiacore.client.gui.bridge.ComponentTree;
 import com.ascendiacore.client.gui.bridge.GameScreen;
+import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.property.Value;
 import com.ascendiacore.gui.layout.Container;
 import com.ascendiacore.gui.theme.Theme;
@@ -19,6 +22,7 @@ public abstract class WindowScreen extends GameScreen {
     private final int windowWidthPixels;
     private final int windowHeightPixels;
     private final Value<Integer> selectedTabIndex = Value.of(0);
+    private @Nullable ComponentTree window;
 
     protected WindowScreen(Component title, String themeId, int windowWidthPixels, int windowHeightPixels) {
         super(title);
@@ -72,9 +76,24 @@ public abstract class WindowScreen extends GameScreen {
         tree.setSize(windowWidthPixels, windowHeightPixels);
         tree.setPosition(getWindowLeft(), getWindowTop());
         tree.visitWidgets(this::addRenderableWidget);
+        window = tree;
     }
 
     protected abstract Container createWindow();
+
+    protected @Nullable GuiComponent getInitialFocus() {
+        return null;
+    }
+
+    @Override
+    protected void setInitialFocus() {
+        GuiComponent part = getInitialFocus();
+        if (window == null || part == null) {
+            super.setInitialFocus();
+            return;
+        }
+        window.findTabStop(part).ifPresentOrElse(this::setInitialFocus, super::setInitialFocus);
+    }
 
     @Override
     protected boolean tryPressInventoryKey() {

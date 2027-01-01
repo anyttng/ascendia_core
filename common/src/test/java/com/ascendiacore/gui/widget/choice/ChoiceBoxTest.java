@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import org.junit.jupiter.api.Test;
 
@@ -116,6 +117,13 @@ class ChoiceBoxTest {
         entries.forEach(entry -> entry.setVisible(false));
         assertFalse(press(box, Key.DOWN));
         assertFalse(grid(box).isTabStop());
+        assertEquals(Optional.empty(), box.findTabStop());
+    }
+
+    @Test
+    void theTabStopOfTheBoxIsItsListAndNotTheScrollAreaOrAnEntry() {
+        ChoiceBox box = box(1, 5);
+        assertEquals(Optional.of(grid(box)), box.findTabStop());
     }
 
     @Test
