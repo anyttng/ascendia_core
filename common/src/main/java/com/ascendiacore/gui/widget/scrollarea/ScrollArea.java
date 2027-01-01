@@ -27,8 +27,17 @@ public final class ScrollArea extends Container {
 
     @Override
     public void layout(TextMetrics metrics) {
-        scroll.setContentPixels(content.naturalSize(metrics).heightPixels());
+        scroll.setContentPixels(getContentHeightPixels(metrics));
         scroll.setViewPixels(getHeightPixels());
         super.layout(metrics);
+    }
+
+    private int getContentHeightPixels(TextMetrics metrics) {
+        int wholeHeightPixels = content.naturalSizeIn(metrics, getWidthPixels()).heightPixels();
+        if (wholeHeightPixels <= getHeightPixels()) {
+            return wholeHeightPixels;
+        }
+        int besideScrollbarPixels = getWidthPixels() - Scrollbar.WIDTH_PIXELS - SCROLLBAR_GAP_PIXELS;
+        return content.naturalSizeIn(metrics, besideScrollbarPixels).heightPixels();
     }
 }

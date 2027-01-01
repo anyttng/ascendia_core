@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import com.ascendiacore.gui.base.component.ComponentHost;
 import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.draw.Icon;
+import com.ascendiacore.gui.base.draw.TextureRegion;
 import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
@@ -305,6 +306,14 @@ class ButtonTest {
         @Override
         public int textWidthPixels(Component text) {
             return TEXT_WIDTH_PIXELS;
+        }
+
+        @Override
+        public void scaledText(Component text, int x, int y, int scale, int color, boolean hasShadow) {
+        }
+
+        @Override
+        public void blockTexture(String texture, TextureRegion region, int x, int y, int tint) {
         }
 
         @Override

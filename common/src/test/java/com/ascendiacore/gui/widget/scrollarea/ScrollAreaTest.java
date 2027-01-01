@@ -20,7 +20,13 @@ import com.ascendiacore.gui.base.input.model.Modifiers;
 import com.ascendiacore.gui.base.input.model.PointerButton;
 import com.ascendiacore.gui.layout.Column;
 import com.ascendiacore.gui.theme.TestThemes;
+import com.ascendiacore.gui.widget.label.Label;
+import com.ascendiacore.gui.widget.label.model.LabelForm;
+import com.ascendiacore.gui.widget.label.model.LabelRole;
+import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.scrollbar.Scrollbar;
+
+import net.minecraft.network.chat.Component;
 
 class ScrollAreaTest {
     private static final TextMetrics NO_TEXT = text -> 0;
@@ -134,6 +140,23 @@ class ScrollAreaTest {
         below.draw(canvas, POINT_X, BOTTOM + 5);
         assertEquals(List.of(new Rect(LEFT, TOP, WIDTH_PIXELS - Scrollbar.WIDTH_PIXELS - SCROLLBAR_GAP_PIXELS, HEIGHT_PIXELS)), canvas.clips());
         assertFalse(below.isHovered());
+    }
+
+    @Test
+    void aParagraphTakesTheHeightOfItsLinesBesideTheScrollbar() {
+        RecordingCanvas metrics = new RecordingCanvas();
+        metrics.setCharWidthPixels(6);
+        String text = "aaaa bbbb cccc ".repeat(7).strip();
+        Label paragraph = new Label(new FillStyle(0, 0, 0, 0, false), LabelRole.NORMAL, Component.literal(text));
+        paragraph.setForm(LabelForm.PARAGRAPH);
+        Column content = new Column();
+        content.add(paragraph);
+        ScrollArea area = new ScrollArea(TestThemes.BOOK.scrollbar(), content);
+        area.setPosition(LEFT, TOP);
+        area.setSize(WIDTH_PIXELS, HEIGHT_PIXELS);
+        area.layout(metrics);
+        assertEquals(WIDTH_PIXELS - Scrollbar.WIDTH_PIXELS - SCROLLBAR_GAP_PIXELS, paragraph.getWidthPixels());
+        assertEquals(7 * 10 - 1, paragraph.getHeightPixels());
     }
 
     @Test

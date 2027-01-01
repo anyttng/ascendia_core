@@ -5,6 +5,7 @@ import org.jspecify.annotations.Nullable;
 import com.ascendiacore.gui.base.component.ComponentHost;
 import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.geometry.Rect;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.input.TextInput;
@@ -14,6 +15,7 @@ import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.gui.navigation.FocusNavigationEvent;
+import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.network.chat.Component;
 
 public final class ComponentWidget extends GameWidget implements ComponentHost {
@@ -45,6 +47,18 @@ public final class ComponentWidget extends GameWidget implements ComponentHost {
     @Override
     public @Nullable ComponentPath nextFocusPath(FocusNavigationEvent navigationEvent) {
         return component.isTabStop() ? super.nextFocusPath(navigationEvent) : null;
+    }
+
+    @Override
+    public ScreenRectangle getRectangle() {
+        ScreenRectangle whole = super.getRectangle();
+        Rect window = component.getNavigationWindow();
+        if (window == null) {
+            return whole;
+        }
+        ScreenRectangle shown = whole.intersection(
+                new ScreenRectangle(window.x(), window.y(), window.widthPixels(), window.heightPixels()));
+        return shown == null ? whole : shown;
     }
 
     @Override

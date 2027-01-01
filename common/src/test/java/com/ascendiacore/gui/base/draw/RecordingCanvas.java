@@ -21,11 +21,15 @@ public final class RecordingCanvas implements Canvas {
     public record Text(Component text, int x, int y, int color, boolean hasShadow) {
     }
 
+    public record ScaledText(Component text, int x, int y, int scale, int color, boolean hasShadow) {
+    }
+
     private final List<Sprite> sprites = new ArrayList<>();
     private final List<Tint> tints = new ArrayList<>();
     private final List<Fill> fills = new ArrayList<>();
     private final List<Fill> overlays = new ArrayList<>();
     private final List<Text> texts = new ArrayList<>();
+    private final List<ScaledText> scaledTexts = new ArrayList<>();
     private final List<Rect> clips = new ArrayList<>();
     private int textWidthPixels;
     private int charWidthPixels;
@@ -61,6 +65,10 @@ public final class RecordingCanvas implements Canvas {
 
     public List<Text> texts() {
         return texts;
+    }
+
+    public List<ScaledText> scaledTexts() {
+        return scaledTexts;
     }
 
     public List<Rect> clips() {
@@ -100,6 +108,32 @@ public final class RecordingCanvas implements Canvas {
         }
         String plain = text.getString();
         return plain.codePointCount(0, plain.length()) * charWidthPixels;
+    }
+
+    @Override
+    public List<Component> wrapLines(Component text, int roomPixels) {
+        List<Component> lines = new ArrayList<>();
+        String line = "";
+        for (String word : text.getString().split(" ", -1)) {
+            String longer = line.isEmpty() ? word : line + " " + word;
+            if (!line.isEmpty() && textWidthPixels(Component.literal(longer)) > roomPixels) {
+                lines.add(Component.literal(line));
+                line = word;
+            } else {
+                line = longer;
+            }
+        }
+        lines.add(Component.literal(line));
+        return lines;
+    }
+
+    @Override
+    public void scaledText(Component text, int x, int y, int scale, int color, boolean hasShadow) {
+        scaledTexts.add(new ScaledText(text, x, y, scale, color, hasShadow));
+    }
+
+    @Override
+    public void blockTexture(String texture, TextureRegion region, int x, int y, int tint) {
     }
 
     @Override

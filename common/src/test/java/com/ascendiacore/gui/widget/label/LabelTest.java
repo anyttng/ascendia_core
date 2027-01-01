@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import com.ascendiacore.gui.base.draw.RecordingCanvas;
@@ -11,6 +13,7 @@ import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.input.model.Modifiers;
 import com.ascendiacore.gui.base.input.model.PointerButton;
+import com.ascendiacore.gui.widget.label.model.LabelForm;
 import com.ascendiacore.gui.widget.label.model.LabelRole;
 import com.ascendiacore.gui.widget.label.model.TextAlign;
 import com.ascendiacore.gui.widget.panel.model.FillStyle;
@@ -103,6 +106,71 @@ class LabelTest {
         Label label = place(new Label(FILL, LabelRole.NORMAL, TEXT), BOX_WIDTH_PIXELS);
         assertFalse(label.isInteractive());
         assertFalse(label.tryPressPointer(new PointerInput(LEFT + 1, TOP + 1, PointerButton.LEFT, Modifiers.NONE)));
+    }
+
+    @Test
+    void aParagraphIsAsTallAsItsLinesAtTheGivenWidthAndAsWideAsTheWidest() {
+        Label label = paragraph("one two three");
+        assertEquals(new Size(7 * CHAR_WIDTH_PIXELS, 2 * LINE_HEIGHT_PIXELS + 1),
+                label.naturalSizeIn(canvas, 8 * CHAR_WIDTH_PIXELS));
+        assertEquals(new Size(13 * CHAR_WIDTH_PIXELS, LINE_HEIGHT_PIXELS),
+                label.naturalSizeIn(canvas, 20 * CHAR_WIDTH_PIXELS));
+    }
+
+    @Test
+    void aCenteredParagraphCentersEachLine() {
+        Label label = paragraph("one two three");
+        label.setAlign(TextAlign.CENTER);
+        place(label, 9 * CHAR_WIDTH_PIXELS).draw(canvas, 0, 0);
+        assertEquals(List.of("one two", "three"), drawnTexts());
+        assertEquals(LEFT + CHAR_WIDTH_PIXELS, canvas.texts().get(0).x());
+        assertEquals(LEFT + 2 * CHAR_WIDTH_PIXELS, canvas.texts().get(1).x());
+        assertEquals(LINE_HEIGHT_PIXELS + 1, canvas.texts().get(1).y() - canvas.texts().get(0).y());
+    }
+
+    @Test
+    void aParagraphOverItsLineLimitEndsWithDotsInsideTheWidth() {
+        Label label = paragraph("one two three four");
+        label.setMaxLineCount(2);
+        assertEquals(2 * LINE_HEIGHT_PIXELS + 1, label.naturalSizeIn(canvas, 8 * CHAR_WIDTH_PIXELS).heightPixels());
+        place(label, 8 * CHAR_WIDTH_PIXELS).draw(canvas, 0, 0);
+        assertEquals(List.of("one two", "three..."), drawnTexts());
+    }
+
+    @Test
+    void aTitleIsDrawnAtDoubleSizeWhereItFits() {
+        Label title = title();
+        assertEquals(new Size(2 * TEXT_WIDTH_PIXELS, 2 * LINE_HEIGHT_PIXELS), title.naturalSizeIn(canvas, 2 * TEXT_WIDTH_PIXELS));
+        place(title, 2 * TEXT_WIDTH_PIXELS).draw(canvas, 0, 0);
+        assertEquals(2, canvas.scaledTexts().getFirst().scale());
+        assertEquals(LEFT, canvas.scaledTexts().getFirst().x());
+        assertTrue(canvas.texts().isEmpty());
+    }
+
+    @Test
+    void aTitleWiderThanItsRoomFallsBackToNormalSize() {
+        Label title = title();
+        int roomPixels = 2 * TEXT_WIDTH_PIXELS - 1;
+        assertEquals(new Size(TEXT_WIDTH_PIXELS, LINE_HEIGHT_PIXELS), title.naturalSizeIn(canvas, roomPixels));
+        place(title, roomPixels).draw(canvas, 0, 0);
+        assertTrue(canvas.scaledTexts().isEmpty());
+        assertEquals(List.of("Value"), drawnTexts());
+    }
+
+    private List<String> drawnTexts() {
+        return canvas.texts().stream().map(drawn -> drawn.text().getString()).toList();
+    }
+
+    private static Label paragraph(String text) {
+        Label label = new Label(FILL, LabelRole.NORMAL, Component.literal(text));
+        label.setForm(LabelForm.PARAGRAPH);
+        return label;
+    }
+
+    private static Label title() {
+        Label label = new Label(FILL, LabelRole.NORMAL, TEXT);
+        label.setForm(LabelForm.TITLE);
+        return label;
     }
 
     private RecordingCanvas.Text isDrawn(TextAlign align) {

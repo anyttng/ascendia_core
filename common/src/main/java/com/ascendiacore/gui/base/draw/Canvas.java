@@ -14,6 +14,10 @@ public interface Canvas extends TextMetrics {
 
     void text(Component text, int x, int y, int color, boolean hasShadow);
 
+    void scaledText(Component text, int x, int y, int scale, int color, boolean hasShadow);
+
+    void blockTexture(String texture, TextureRegion region, int x, int y, int tint);
+
     void item(ItemStack stack, int x, int y);
 
     void pushClip(int x, int y, int widthPixels, int heightPixels);

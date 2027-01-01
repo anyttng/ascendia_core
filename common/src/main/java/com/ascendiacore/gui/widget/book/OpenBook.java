@@ -30,8 +30,16 @@ public final class OpenBook extends Container {
 
     @Override
     public Size naturalSize(TextMetrics metrics) {
-        Size left = leftPage.naturalSize(metrics);
-        Size right = rightPage.naturalSize(metrics);
+        return toSpread(leftPage.naturalSize(metrics), rightPage.naturalSize(metrics));
+    }
+
+    @Override
+    public Size naturalSizeIn(TextMetrics metrics, int roomWidthPixels) {
+        int pageWidthPixels = roomWidthPixels / 2;
+        return toSpread(leftPage.naturalSizeIn(metrics, pageWidthPixels), rightPage.naturalSizeIn(metrics, pageWidthPixels));
+    }
+
+    private static Size toSpread(Size left, Size right) {
         return new Size(2 * Math.max(left.widthPixels(), right.widthPixels()),
                 Math.max(left.heightPixels(), right.heightPixels()));
     }

@@ -11,6 +11,10 @@ public final class TextFit {
         if (metrics.textWidthPixels(text) <= roomPixels) {
             return text;
         }
+        return endWithDots(text, roomPixels, metrics);
+    }
+
+    public static Component endWithDots(Component text, int roomPixels, TextMetrics metrics) {
         String plain = text.getString();
         int fittingCodePoints = 0;
         int tooManyCodePoints = plain.codePointCount(0, plain.length()) + 1;

@@ -11,6 +11,7 @@ import com.ascendiacore.gui.base.component.model.AlertColors;
 import com.ascendiacore.gui.base.component.model.LevelColors;
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
 import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.draw.TextureRegion;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.input.TextInput;
@@ -335,6 +336,14 @@ class GuiComponentTest {
         @Override
         public int textWidthPixels(Component text) {
             return 0;
+        }
+
+        @Override
+        public void scaledText(Component text, int x, int y, int scale, int color, boolean hasShadow) {
+        }
+
+        @Override
+        public void blockTexture(String texture, TextureRegion region, int x, int y, int tint) {
         }
 
         @Override

@@ -1,16 +1,22 @@
 package com.ascendiacore.client.gui.bridge;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.draw.TextureRegion;
 
 import net.minecraft.Util;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlas;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
@@ -60,6 +66,33 @@ public final class GameCanvas implements Canvas {
     @Override
     public int textWidthPixels(Component text) {
         return font.width(text);
+    }
+
+    @Override
+    public List<Component> wrapLines(Component text, int roomPixels) {
+        return new GameTextMetrics(font).wrapLines(text, roomPixels);
+    }
+
+    @Override
+    public void scaledText(Component text, int x, int y, int scale, int color, boolean hasShadow) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0.0F);
+        graphics.pose().scale(scale, scale, 1.0F);
+        text(text, 0, 0, color, hasShadow);
+        graphics.pose().popPose();
+    }
+
+    @Override
+    public void blockTexture(String texture, TextureRegion region, int x, int y, int tint) {
+        TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(TextureAtlas.LOCATION_BLOCKS).apply(toSpriteId(texture));
+        if (sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation())) {
+            return;
+        }
+        pushClip(x, y, region.widthPixels(), region.heightPixels());
+        graphics.blit(x - region.left(), y - region.top(), 0, TextureRegion.TEXTURE_SIZE_PIXELS, TextureRegion.TEXTURE_SIZE_PIXELS, sprite,
+                FastColor.ARGB32.red(tint) / CHANNEL_MAX, FastColor.ARGB32.green(tint) / CHANNEL_MAX,
+                FastColor.ARGB32.blue(tint) / CHANNEL_MAX, FastColor.ARGB32.alpha(tint) / CHANNEL_MAX);
+        popClip();
     }
 
     @Override

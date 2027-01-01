@@ -97,7 +97,7 @@ public final class ComponentTree implements LayoutElement {
     }
 
     private static TextMetrics getMetrics() {
-        return Minecraft.getInstance().font::width;
+        return new GameTextMetrics(Minecraft.getInstance().font);
     }
 
     private record Mount(AbstractWidget widget, Runnable follow) {

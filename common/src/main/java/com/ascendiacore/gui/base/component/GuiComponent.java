@@ -56,6 +56,10 @@ public abstract class GuiComponent {
         return new Size(widthPixels, heightPixels);
     }
 
+    public Size naturalSizeIn(TextMetrics metrics, int roomWidthPixels) {
+        return naturalSize(metrics);
+    }
+
     public boolean isCountedWhenInactive() {
         return isCountedWhenInactive;
     }
@@ -158,7 +162,7 @@ public abstract class GuiComponent {
     public void setFocused(boolean isFocused) {
         this.isFocused = isFocused;
         if (isFocused) {
-            revealToAncestors();
+            revealFocused();
         }
     }
 
@@ -172,6 +176,10 @@ public abstract class GuiComponent {
 
     public @Nullable Rect getWindow() {
         return parent == null ? null : parent.getWindowOfChildren();
+    }
+
+    public @Nullable Rect getNavigationWindow() {
+        return null;
     }
 
     public boolean isShowing(double pointX, double pointY) {
@@ -237,6 +245,16 @@ public abstract class GuiComponent {
     protected void reveal(GuiComponent descendant) {
     }
 
+    protected void revealFocused() {
+        revealToAncestors(this);
+    }
+
+    protected final void revealToAncestors(GuiComponent descendant) {
+        for (GuiComponent ancestor = parent; ancestor != null; ancestor = ancestor.parent) {
+            ancestor.reveal(descendant);
+        }
+    }
+
     protected final void adopt(GuiComponent child) {
         child.parent = this;
     }
@@ -284,12 +302,6 @@ public abstract class GuiComponent {
         canvas.pushClip(window.x(), window.y(), window.widthPixels(), window.heightPixels());
         drawContent(canvas);
         canvas.popClip();
-    }
-
-    private void revealToAncestors() {
-        for (GuiComponent ancestor = parent; ancestor != null; ancestor = ancestor.parent) {
-            ancestor.reveal(this);
-        }
     }
 
     private boolean isTakingInput() {

@@ -1,13 +1,19 @@
 package com.ascendiacore.client.gui.bridge;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.draw.TextureRegion;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.data.AtlasIds;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
@@ -52,6 +58,33 @@ public final class GameCanvas implements Canvas {
     @Override
     public int textWidthPixels(Component text) {
         return font.width(text);
+    }
+
+    @Override
+    public List<Component> wrapLines(Component text, int roomPixels) {
+        return new GameTextMetrics(font).wrapLines(text, roomPixels);
+    }
+
+    @Override
+    public void scaledText(Component text, int x, int y, int scale, int color, boolean hasShadow) {
+        graphics.pose().pushMatrix();
+        graphics.pose().translate(x, y);
+        graphics.pose().scale(scale, scale);
+        text(text, 0, 0, color, hasShadow);
+        graphics.pose().popMatrix();
+    }
+
+    @Override
+    public void blockTexture(String texture, TextureRegion region, int x, int y, int tint) {
+        TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS)
+                .getSprite(toSpriteId(texture));
+        if (sprite.contents().name().equals(MissingTextureAtlasSprite.getLocation())) {
+            return;
+        }
+        pushClip(x, y, region.widthPixels(), region.heightPixels());
+        graphics.blitSprite(GuiPipeline.TEXTURED, sprite, x - region.left(), y - region.top(),
+                TextureRegion.TEXTURE_SIZE_PIXELS, TextureRegion.TEXTURE_SIZE_PIXELS, tint);
+        popClip();
     }
 
     @Override

@@ -133,6 +133,18 @@ class TextFieldTest {
     }
 
     @Test
+    void anIconStandsBeforeThePlaceholderAndTakesItsRoomFromTheText() {
+        TextField field = field();
+        field.setIcon((canvas, x, y) -> canvas.fill(x, y, 1, 1, 0), new Size(7, 7));
+        int insetPixels = 17;
+        assertEquals(LEFT + insetPixels, field.getTextLeft());
+        assertEquals(WIDTH_PIXELS - insetPixels - TEXT_PADDING_PIXELS, field.getTextRoomPixels());
+        RecordingCanvas canvas = draw(field);
+        assertEquals(List.of(new RecordingCanvas.Fill(LEFT + 6, TOP + 6, 1, 1, 0)), canvas.fills());
+        assertEquals(LEFT + insetPixels, canvas.texts().getFirst().x());
+    }
+
+    @Test
     void naturalHeightIsTheGamesFieldHeight() {
         TextField field = new TextField(STYLE, reported::add);
         assertEquals(new Size(0, HEIGHT_PIXELS), field.naturalSize(text -> 0));

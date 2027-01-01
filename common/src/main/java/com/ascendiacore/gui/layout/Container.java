@@ -89,7 +89,7 @@ public abstract class Container extends GuiComponent {
 
     public void layout(TextMetrics metrics) {
         List<Slot> shown = getShownSlots();
-        List<Size> naturals = shown.stream().map(slot -> slot.component().naturalSize(metrics)).toList();
+        List<Size> naturals = getNaturalsIn(shown, metrics, getWidthPixels() - padding.widthPixels());
         int[] lengthsPixels = Distribution.sizes(getRoomAlongPixels(), gapPixels, toItems(shown, naturals));
         int offsetPixels = axis.along(padding.leftPixels(), padding.topPixels());
         for (int index = 0; index < shown.size(); index++) {
@@ -105,15 +105,13 @@ public abstract class Container extends GuiComponent {
     @Override
     public Size naturalSize(TextMetrics metrics) {
         List<Slot> shown = getShownSlots();
-        int alongPixels = gapPixels * Math.max(shown.size() - 1, 0) + axis.along(padding.widthPixels(), padding.heightPixels());
-        int acrossPixels = 0;
-        for (Slot slot : shown) {
-            Size natural = slot.component().naturalSize(metrics);
-            alongPixels += Distribution.preferredSize(toItem(slot, natural));
-            acrossPixels = Math.max(acrossPixels, axis.across(natural.widthPixels(), natural.heightPixels()));
-        }
-        acrossPixels += axis.across(padding.widthPixels(), padding.heightPixels());
-        return new Size(axis.horizontal(alongPixels, acrossPixels), axis.vertical(alongPixels, acrossPixels));
+        return toNaturalSize(shown, getNaturals(shown, metrics));
+    }
+
+    @Override
+    public Size naturalSizeIn(TextMetrics metrics, int roomWidthPixels) {
+        List<Slot> shown = getShownSlots();
+        return toNaturalSize(shown, getNaturalsIn(shown, metrics, roomWidthPixels - padding.widthPixels()));
     }
 
     @Override
@@ -123,6 +121,36 @@ public abstract class Container extends GuiComponent {
 
     @Override
     protected void drawContent(Canvas canvas) {
+    }
+
+    private static List<Size> getNaturals(List<Slot> shown, TextMetrics metrics) {
+        return shown.stream().map(slot -> slot.component().naturalSize(metrics)).toList();
+    }
+
+    private List<Size> getNaturalsIn(List<Slot> shown, TextMetrics metrics, int roomWidthPixels) {
+        if (axis == Axis.VERTICAL) {
+            return shown.stream().map(slot -> slot.component().naturalSizeIn(metrics, roomWidthPixels)).toList();
+        }
+        List<Size> naturals = getNaturals(shown, metrics);
+        int[] widthsPixels = Distribution.sizes(roomWidthPixels, gapPixels, toItems(shown, naturals));
+        List<Size> fitted = new ArrayList<>(shown.size());
+        for (int index = 0; index < shown.size(); index++) {
+            fitted.add(new Size(naturals.get(index).widthPixels(),
+                    shown.get(index).component().naturalSizeIn(metrics, widthsPixels[index]).heightPixels()));
+        }
+        return fitted;
+    }
+
+    private Size toNaturalSize(List<Slot> shown, List<Size> naturals) {
+        int alongPixels = gapPixels * Math.max(shown.size() - 1, 0) + axis.along(padding.widthPixels(), padding.heightPixels());
+        int acrossPixels = 0;
+        for (int index = 0; index < shown.size(); index++) {
+            Size natural = naturals.get(index);
+            alongPixels += Distribution.preferredSize(toItem(shown.get(index), natural));
+            acrossPixels = Math.max(acrossPixels, axis.across(natural.widthPixels(), natural.heightPixels()));
+        }
+        acrossPixels += axis.across(padding.widthPixels(), padding.heightPixels());
+        return new Size(axis.horizontal(alongPixels, acrossPixels), axis.vertical(alongPixels, acrossPixels));
     }
 
     private boolean isDescendantTakingPointerAt(double pointX, double pointY) {
