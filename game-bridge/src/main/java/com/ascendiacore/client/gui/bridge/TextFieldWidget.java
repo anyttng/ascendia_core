@@ -81,7 +81,7 @@ public final class TextFieldWidget extends GameEditBox {
 
     @Override
     protected boolean isShowingTooltip() {
-        return field.isVisible();
+        return field.isVisible() && !field.isCovered();
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.ascendiacore.client.gui.bridge;
 
+import com.ascendiacore.gui.base.input.KeyInput;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.components.EditBox;
@@ -13,6 +15,9 @@ public abstract class GameScreen extends Screen {
 
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (tryPressFrontKey(GameInput.toKeyInput(keyCode, modifiers))) {
+            return true;
+        }
         if (Minecraft.getInstance().options.keyInventory.matches(keyCode, scanCode) && tryPressInventoryKey()) {
             return true;
         }
@@ -27,6 +32,8 @@ public abstract class GameScreen extends Screen {
         }
         return isTaken;
     }
+
+    protected abstract boolean tryPressFrontKey(KeyInput input);
 
     protected abstract boolean tryPressInventoryKey();
 

@@ -133,7 +133,7 @@ public final class ComponentWidget extends GameWidget implements ComponentHost {
 
     @Override
     protected boolean isShowingTooltip() {
-        return component.isVisible();
+        return component.isVisible() && !component.isCovered();
     }
 
     @Override

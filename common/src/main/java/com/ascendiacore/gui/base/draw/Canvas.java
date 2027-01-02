@@ -24,5 +24,9 @@ public interface Canvas extends TextMetrics {
 
     void popClip();
 
+    void raise();
+
+    void lower();
+
     long getFrameTimeMillis();
 }

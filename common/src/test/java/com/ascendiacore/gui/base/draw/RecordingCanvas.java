@@ -146,6 +146,14 @@ public final class RecordingCanvas implements Canvas {
     }
 
     @Override
+    public void raise() {
+    }
+
+    @Override
+    public void lower() {
+    }
+
+    @Override
     public void popClip() {
     }
 

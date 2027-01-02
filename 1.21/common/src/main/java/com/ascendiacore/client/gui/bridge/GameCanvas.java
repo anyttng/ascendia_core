@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 public final class GameCanvas implements Canvas {
     private static final Map<String, ResourceLocation> SPRITE_IDS = new HashMap<>();
     private static final float CHANNEL_MAX = 255.0F;
+    private static final float FRONT_DEPTH = 300.0F;
 
     private final GuiGraphics graphics;
     private final Font font;
@@ -108,6 +109,17 @@ public final class GameCanvas implements Canvas {
     @Override
     public void popClip() {
         graphics.disableScissor();
+    }
+
+    @Override
+    public void raise() {
+        graphics.pose().pushPose();
+        graphics.pose().translate(0.0F, 0.0F, FRONT_DEPTH);
+    }
+
+    @Override
+    public void lower() {
+        graphics.pose().popPose();
     }
 
     @Override

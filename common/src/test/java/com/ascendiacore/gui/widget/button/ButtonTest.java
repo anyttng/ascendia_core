@@ -327,6 +327,14 @@ class ButtonTest {
         }
 
         @Override
+        public void raise() {
+        }
+
+        @Override
+        public void lower() {
+        }
+
+        @Override
         public void popClip() {
             openClips--;
         }

@@ -1,11 +1,13 @@
 package com.ascendiacore.client.gui.bridge;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
 
 import org.jspecify.annotations.Nullable;
 
+import com.ascendiacore.gui.base.component.FrontLayer;
 import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.draw.TextMetrics;
@@ -28,8 +30,13 @@ public final class ComponentTree implements LayoutElement {
     private @Nullable Size size;
 
     public ComponentTree(Container root) {
+        this(root, new FrontLayer());
+    }
+
+    public ComponentTree(Container root, FrontLayer frontLayer) {
         this.root = root;
-        this.mounted = root.getMountedComponents().stream().map(ComponentTree::mount).toList();
+        root.useFrontLayer(frontLayer);
+        this.mounted = root.getMountedComponents().stream().sorted(Comparator.comparing(GuiComponent::isDrawnInFront)).map(ComponentTree::mount).toList();
     }
 
     public void setSize(int widthPixels, int heightPixels) {

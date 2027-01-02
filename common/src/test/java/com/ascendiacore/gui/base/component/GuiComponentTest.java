@@ -355,6 +355,14 @@ class GuiComponentTest {
         }
 
         @Override
+        public void raise() {
+        }
+
+        @Override
+        public void lower() {
+        }
+
+        @Override
         public void popClip() {
         }
 

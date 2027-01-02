@@ -103,6 +103,16 @@ public final class GameCanvas implements Canvas {
     }
 
     @Override
+    public void raise() {
+        graphics.nextStratum();
+    }
+
+    @Override
+    public void lower() {
+        graphics.nextStratum();
+    }
+
+    @Override
     public long getFrameTimeMillis() {
         return Util.getMillis();
     }

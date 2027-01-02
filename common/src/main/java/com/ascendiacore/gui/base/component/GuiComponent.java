@@ -24,6 +24,7 @@ public abstract class GuiComponent {
 
     private ComponentHost host = NO_HOST;
     private @Nullable GuiComponent parent;
+    private @Nullable FrontLayer frontLayer;
     private int x;
     private int y;
     private int widthPixels;
@@ -40,6 +41,18 @@ public abstract class GuiComponent {
 
     public void attach(ComponentHost host) {
         this.host = host;
+    }
+
+    public final void useFrontLayer(FrontLayer layer) {
+        this.frontLayer = layer;
+    }
+
+    public boolean isDrawnInFront() {
+        return false;
+    }
+
+    public final boolean isCovered() {
+        return getFrontLayer().isCovering(this);
     }
 
     public Component getNarration() {
@@ -203,7 +216,7 @@ public abstract class GuiComponent {
         }
         this.pointerX = pointerX;
         this.pointerY = pointerY;
-        isHovered = isShowing(pointerX, pointerY);
+        isHovered = isShowing(pointerX, pointerY) && !isCovered();
         drawInWindow(canvas);
     }
 
@@ -261,6 +274,18 @@ public abstract class GuiComponent {
         }
     }
 
+    protected final void showInFront() {
+        getFrontLayer().show(this);
+    }
+
+    protected final void hideFromFront() {
+        getFrontLayer().clear();
+    }
+
+    protected final boolean isInFront() {
+        return getFrontLayer().isShowing(this);
+    }
+
     protected final void adopt(GuiComponent child) {
         child.parent = this;
     }
@@ -311,6 +336,16 @@ public abstract class GuiComponent {
     }
 
     private boolean isTakingInput() {
-        return isInteractive() && isVisible() && isEnabled();
+        return isInteractive() && isVisible() && isEnabled() && !isCovered();
+    }
+
+    private FrontLayer getFrontLayer() {
+        if (frontLayer == null && parent != null) {
+            return parent.getFrontLayer();
+        }
+        if (frontLayer == null) {
+            frontLayer = new FrontLayer();
+        }
+        return frontLayer;
     }
 }
