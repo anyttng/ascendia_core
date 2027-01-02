@@ -13,6 +13,7 @@ import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.draw.RecordingCanvas;
 import com.ascendiacore.gui.base.draw.TextMetrics;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.geometry.Rect;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.input.WheelInput;
@@ -23,7 +24,6 @@ import com.ascendiacore.gui.theme.TestThemes;
 import com.ascendiacore.gui.widget.label.Label;
 import com.ascendiacore.gui.widget.label.model.LabelForm;
 import com.ascendiacore.gui.widget.label.model.LabelRole;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.scrollbar.Scrollbar;
 
 import net.minecraft.network.chat.Component;

@@ -6,8 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.Test;
 
 import com.ascendiacore.gui.base.draw.RecordingCanvas;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.widget.label.Label;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 
 import net.minecraft.network.chat.Component;
 

@@ -1,6 +1,6 @@
 package com.ascendiacore.gui.widget.link.model;
 
-import com.ascendiacore.gui.widget.panel.model.FillKind;
+import com.ascendiacore.gui.base.fill.FillKind;
 
 public record LinkStyle(LinkColors onLight, LinkColors onMid, LinkColors onDark) {
     public LinkColors getColors(FillKind fill) {

@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.stream.Stream;
 
 import com.ascendiacore.AscendiaCore;
+import com.ascendiacore.gui.theme.definition.ThemeDefinition;
 import com.ascendiacore.gui.theme.definition.ThemeLoader;
-import com.ascendiacore.gui.theme.definition.model.ThemeDefinition;
 import com.ascendiacore.gui.theme.definition.model.ThemeSource;
 import com.google.gson.JsonParser;
 import com.mojang.serialization.JsonOps;

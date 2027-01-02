@@ -12,6 +12,8 @@ import org.junit.jupiter.api.Test;
 import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.RecordingCanvas;
 import com.ascendiacore.gui.base.draw.TextMetrics;
+import com.ascendiacore.gui.base.fill.FillKind;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.input.model.Key;
@@ -23,8 +25,6 @@ import com.ascendiacore.gui.widget.button.Button;
 import com.ascendiacore.gui.widget.label.Label;
 import com.ascendiacore.gui.widget.label.model.LabelRole;
 import com.ascendiacore.gui.widget.list.model.RowStyle;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 
 import net.minecraft.network.chat.Component;
 

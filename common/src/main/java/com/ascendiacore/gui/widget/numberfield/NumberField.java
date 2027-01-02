@@ -5,12 +5,12 @@ import java.util.function.IntFunction;
 
 import org.jspecify.annotations.Nullable;
 
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.property.Property;
 import com.ascendiacore.gui.layout.Container;
 import com.ascendiacore.gui.layout.model.Axis;
 import com.ascendiacore.gui.widget.field.Field;
 import com.ascendiacore.gui.widget.numberfield.model.Bounds;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.textfield.TextField;
 import com.ascendiacore.gui.widget.textfield.model.TextFieldStyle;
 

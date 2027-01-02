@@ -3,6 +3,7 @@ package com.ascendiacore.gui.widget.list;
 import java.util.function.BooleanSupplier;
 
 import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.property.Property;
@@ -11,7 +12,6 @@ import com.ascendiacore.gui.layout.model.Axis;
 import com.ascendiacore.gui.widget.button.model.ButtonStyle;
 import com.ascendiacore.gui.widget.list.model.ListStyle;
 import com.ascendiacore.gui.widget.list.model.RowStyle;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 
 import net.minecraft.network.chat.Component;
 

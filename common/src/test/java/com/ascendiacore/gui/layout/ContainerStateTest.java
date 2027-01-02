@@ -8,13 +8,13 @@ import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
+import com.ascendiacore.gui.base.fill.FillKind;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.input.model.Modifiers;
 import com.ascendiacore.gui.base.input.model.PointerButton;
 import com.ascendiacore.gui.base.property.Value;
 import com.ascendiacore.gui.theme.TestThemes;
 import com.ascendiacore.gui.widget.panel.Panel;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
 
 class ContainerStateTest {
     private static final PointerInput PRESS_INSIDE = new PointerInput(5, 5, PointerButton.LEFT, Modifiers.NONE);

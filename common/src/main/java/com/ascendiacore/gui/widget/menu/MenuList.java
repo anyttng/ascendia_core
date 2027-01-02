@@ -7,13 +7,13 @@ import org.jspecify.annotations.Nullable;
 import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.draw.TextMetrics;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.geometry.Rect;
 import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.theme.Theme;
 import com.ascendiacore.gui.widget.menu.model.MenuChoice;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 
 import net.minecraft.network.chat.Component;
 

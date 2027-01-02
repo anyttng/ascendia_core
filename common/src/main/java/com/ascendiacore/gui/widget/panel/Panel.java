@@ -1,10 +1,10 @@
 package com.ascendiacore.gui.widget.panel;
 
 import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.fill.FillKind;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.layout.OpenContainer;
 import com.ascendiacore.gui.layout.model.Axis;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.panel.model.FrameStyle;
 import com.ascendiacore.gui.widget.panel.model.PanelStyle;
 

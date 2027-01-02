@@ -1,7 +1,7 @@
 package com.ascendiacore.client;
 
 import com.ascendiacore.AscendiaCore;
-import com.ascendiacore.client.gui.theme.ThemeReloadListener;
+import com.ascendiacore.gui.theme.client.ThemeReloadListener;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;

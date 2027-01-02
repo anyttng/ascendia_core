@@ -1,12 +1,12 @@
 package com.ascendiacore.gui.widget.field;
 
 import com.ascendiacore.gui.base.component.GuiComponent;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.property.Property;
 import com.ascendiacore.gui.layout.Container;
 import com.ascendiacore.gui.layout.model.Axis;
 import com.ascendiacore.gui.widget.label.Label;
 import com.ascendiacore.gui.widget.label.model.LabelRole;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 
 import net.minecraft.network.chat.Component;
 

@@ -1,6 +1,6 @@
 package com.ascendiacore.gui.widget.book.model;
 
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
+import com.ascendiacore.gui.base.fill.FillStyle;
 
 public record BookWindowStyle(
         String leftThick,

@@ -14,13 +14,13 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.ascendiacore.client.gui.bridge.GameText;
 import com.ascendiacore.gui.base.component.model.AlertColors;
 import com.ascendiacore.gui.base.component.model.LevelColors;
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
 import com.ascendiacore.gui.base.hint.model.HintLevel;
 import com.ascendiacore.gui.base.hint.model.HintRow;
 import com.ascendiacore.gui.base.hint.model.HintValue;
+import com.ascendiacore.gui.client.bridge.GameText;
 
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;

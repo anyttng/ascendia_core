@@ -4,9 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.Test;
 
+import com.ascendiacore.gui.base.fill.FillKind;
 import com.ascendiacore.gui.theme.TestThemes;
 import com.ascendiacore.gui.widget.panel.Panel;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
 
 import net.minecraft.network.chat.Component;
 

@@ -9,9 +9,9 @@ import java.util.Set;
 
 import org.junit.jupiter.api.Test;
 
+import com.ascendiacore.gui.base.fill.FillKind;
 import com.ascendiacore.gui.widget.divider.model.DividerStyle;
 import com.ascendiacore.gui.widget.list.model.RowStyle;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
 import com.ascendiacore.gui.widget.slot.model.SlotStyle;
 
 class VanillaThemeTest {

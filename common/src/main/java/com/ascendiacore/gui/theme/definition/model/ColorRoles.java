@@ -1,8 +1,8 @@
 package com.ascendiacore.gui.theme.definition.model;
 
-import com.ascendiacore.gui.widget.panel.model.FillKind;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
-import com.ascendiacore.gui.widget.panel.model.Fills;
+import com.ascendiacore.gui.base.fill.FillKind;
+import com.ascendiacore.gui.base.fill.FillStyle;
+import com.ascendiacore.gui.base.fill.Fills;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 

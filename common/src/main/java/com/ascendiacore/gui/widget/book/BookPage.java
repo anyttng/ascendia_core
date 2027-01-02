@@ -1,11 +1,11 @@
 package com.ascendiacore.gui.widget.book;
 
 import com.ascendiacore.gui.base.draw.Canvas;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.layout.OpenContainer;
 import com.ascendiacore.gui.layout.model.Axis;
 import com.ascendiacore.gui.layout.model.Padding;
 import com.ascendiacore.gui.widget.book.model.BookWindowStyle;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 
 public final class BookPage extends OpenContainer {
     private static final Padding OPEN_BOOK_PADDING = Padding.all(14);

@@ -2,6 +2,7 @@ package com.ascendiacore.gui.widget.list;
 
 import java.util.function.IntConsumer;
 
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.layout.Column;
 import com.ascendiacore.gui.layout.Container;
 import com.ascendiacore.gui.layout.model.Axis;
@@ -10,7 +11,6 @@ import com.ascendiacore.gui.theme.Theme;
 import com.ascendiacore.gui.widget.label.Label;
 import com.ascendiacore.gui.widget.label.model.LabelRole;
 import com.ascendiacore.gui.widget.list.model.RowStyle;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.scrollarea.ScrollArea;
 
 import net.minecraft.ChatFormatting;

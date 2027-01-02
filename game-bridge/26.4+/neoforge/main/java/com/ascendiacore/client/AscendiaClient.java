@@ -1,8 +1,8 @@
 package com.ascendiacore.client;
 
 import com.ascendiacore.AscendiaCore;
-import com.ascendiacore.client.gui.theme.ThemeReloadListener;
-import com.ascendiacore.client.keys.AscendiaKeyMappings;
+import com.ascendiacore.gui.theme.client.ThemeReloadListener;
+import com.ascendiacore.keys.client.AscendiaKeyMappings;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;

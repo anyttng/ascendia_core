@@ -3,9 +3,9 @@ package com.ascendiacore.gui.theme.definition.model;
 import java.util.HexFormat;
 
 import com.ascendiacore.AscendiaCore;
+import com.ascendiacore.gui.base.fill.FillKind;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.widget.divider.model.DividerStyle;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.panel.model.FrameStyle;
 import com.ascendiacore.gui.widget.progressbar.model.ProgressBarStyle;
 import com.ascendiacore.gui.widget.scrollbar.model.ScrollbarStyle;

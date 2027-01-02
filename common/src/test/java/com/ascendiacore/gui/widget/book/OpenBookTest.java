@@ -9,13 +9,13 @@ import org.junit.jupiter.api.Test;
 import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.RecordingCanvas;
 import com.ascendiacore.gui.base.draw.TextMetrics;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.geometry.Rect;
 import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.layout.Row;
 import com.ascendiacore.gui.layout.model.Length;
 import com.ascendiacore.gui.widget.book.model.BookWindowStyle;
 import com.ascendiacore.gui.widget.book.model.SheetStack;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 
 class OpenBookTest {
     private static final TextMetrics NO_TEXT = text -> 0;

@@ -2,7 +2,7 @@ package com.ascendiacore.gui.theme.definition.model;
 
 import java.util.Optional;
 
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 

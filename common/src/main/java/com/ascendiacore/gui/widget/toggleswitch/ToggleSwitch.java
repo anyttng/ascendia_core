@@ -7,13 +7,13 @@ import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
 import com.ascendiacore.gui.base.draw.Canvas;
 import com.ascendiacore.gui.base.draw.TextMetrics;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.base.hint.ValueHint;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
 import com.ascendiacore.gui.base.property.Property;
 import com.ascendiacore.gui.base.property.Value;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.toggleswitch.model.ToggleSwitchStyle;
 
 import net.minecraft.network.chat.CommonComponents;

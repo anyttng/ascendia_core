@@ -2,7 +2,7 @@ package com.ascendiacore.gui.widget.panel;
 
 import com.ascendiacore.gui.base.component.GuiComponent;
 import com.ascendiacore.gui.base.draw.Canvas;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.widget.panel.model.FrameStyle;
 
 final class FramePainter {

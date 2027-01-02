@@ -11,11 +11,11 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 import com.ascendiacore.gui.base.draw.RecordingCanvas;
+import com.ascendiacore.gui.base.fill.FillStyle;
 import com.ascendiacore.gui.base.property.Property;
 import com.ascendiacore.gui.base.property.Value;
 import com.ascendiacore.gui.layout.Column;
 import com.ascendiacore.gui.widget.numberfield.model.Bounds;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
 import com.ascendiacore.gui.widget.textfield.TextField;
 import com.ascendiacore.gui.widget.textfield.model.TextFieldStyle;
 

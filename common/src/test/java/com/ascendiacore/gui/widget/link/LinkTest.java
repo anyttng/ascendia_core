@@ -9,6 +9,7 @@ import java.util.List;
 import org.junit.jupiter.api.Test;
 
 import com.ascendiacore.gui.base.draw.RecordingCanvas;
+import com.ascendiacore.gui.base.fill.FillKind;
 import com.ascendiacore.gui.base.geometry.Size;
 import com.ascendiacore.gui.base.input.KeyInput;
 import com.ascendiacore.gui.base.input.PointerInput;
@@ -17,7 +18,6 @@ import com.ascendiacore.gui.base.input.model.Modifiers;
 import com.ascendiacore.gui.base.input.model.PointerButton;
 import com.ascendiacore.gui.widget.link.model.LinkColors;
 import com.ascendiacore.gui.widget.link.model.LinkStyle;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
 
 import net.minecraft.network.chat.Component;
 

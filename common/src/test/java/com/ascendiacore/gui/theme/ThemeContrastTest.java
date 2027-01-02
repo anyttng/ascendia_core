@@ -18,19 +18,19 @@ import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 
 import com.ascendiacore.gui.theme.definition.ThemeResolver;
-import com.ascendiacore.gui.theme.definition.model.ButtonSection;
+import com.ascendiacore.gui.theme.definition.section.ButtonSection;
 import com.ascendiacore.gui.theme.definition.model.ColorRoles;
 import com.ascendiacore.gui.theme.definition.model.FillOverride;
 import com.ascendiacore.gui.theme.definition.model.FillsOverride;
-import com.ascendiacore.gui.theme.definition.model.ListSection;
-import com.ascendiacore.gui.theme.definition.model.PanelSection;
-import com.ascendiacore.gui.theme.definition.model.TextFieldSection;
+import com.ascendiacore.gui.theme.definition.section.ListSection;
+import com.ascendiacore.gui.theme.definition.section.PanelSection;
+import com.ascendiacore.gui.theme.definition.section.TextFieldSection;
 import com.ascendiacore.gui.theme.definition.model.ThemeCodecs;
-import com.ascendiacore.gui.theme.definition.model.ThemeDefinition;
-import com.ascendiacore.gui.theme.definition.model.TooltipSection;
-import com.ascendiacore.gui.widget.panel.model.FillKind;
+import com.ascendiacore.gui.theme.definition.ThemeDefinition;
+import com.ascendiacore.gui.theme.definition.section.TooltipSection;
+import com.ascendiacore.gui.base.fill.FillKind;
 import com.ascendiacore.gui.widget.link.model.LinkColors;
-import com.ascendiacore.gui.widget.panel.model.FillStyle;
+import com.ascendiacore.gui.base.fill.FillStyle;
 
 class ThemeContrastTest {
     private static final double TEXT_RATIO = 4.5;

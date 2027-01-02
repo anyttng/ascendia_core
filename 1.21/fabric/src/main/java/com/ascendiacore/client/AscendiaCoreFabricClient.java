@@ -1,6 +1,6 @@
 package com.ascendiacore.client;
 
-import com.ascendiacore.client.gui.theme.FabricThemeReloadListener;
+import com.ascendiacore.gui.theme.client.FabricThemeReloadListener;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
