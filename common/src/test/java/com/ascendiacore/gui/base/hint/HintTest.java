@@ -19,6 +19,7 @@ import com.ascendiacore.gui.base.component.model.AlertColors;
 import com.ascendiacore.gui.base.component.model.LevelColors;
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
 import com.ascendiacore.gui.base.hint.model.HintLevel;
+import com.ascendiacore.gui.base.hint.model.HintRow;
 import com.ascendiacore.gui.base.hint.model.HintValue;
 
 import net.minecraft.locale.Language;
@@ -78,6 +79,22 @@ class HintTest {
     @AfterEach
     void restoreLanguage() {
         Language.inject(previous);
+    }
+
+    @Test
+    void rowsStandOnLinesOfTheirOwnWithAMarkedGapBeforeTheValue() {
+        Component hint = Hint.of(STYLE).intro(Component.literal(INTRO))
+                .rows(List.of(new HintRow(Component.literal("Now"), Component.literal("+12%")),
+                        new HintRow(Component.literal("At level 13"), Component.literal("+13%")))).build();
+        assertEquals(INTRO + "\n\nNow +12%\nAt level 13 +13%", hint.getString());
+        List<String> gaps = new ArrayList<>();
+        GameText.visitStyled(hint, (style, segment) -> {
+            if (Hint.isGap(style, segment)) {
+                gaps.add(segment);
+            }
+            return Optional.empty();
+        });
+        assertEquals(2, gaps.size());
     }
 
     @Test

@@ -29,7 +29,7 @@ final class ComponentTooltip {
             widget.setTooltip(null);
             return;
         }
-        Component colored = TooltipRule.stretched(Minecraft.getInstance(),
+        Component colored = TooltipStretch.stretched(Minecraft.getInstance(),
                 Component.empty().withColor(style.textColor()).append(next));
         widget.setTooltip(Tooltip.create(colored));
     }

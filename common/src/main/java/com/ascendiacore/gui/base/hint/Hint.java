@@ -6,15 +6,19 @@ import java.util.List;
 import com.ascendiacore.gui.base.component.model.LevelColors;
 import com.ascendiacore.gui.base.component.model.TooltipStyle;
 import com.ascendiacore.gui.base.hint.model.HintLevel;
+import com.ascendiacore.gui.base.hint.model.HintRow;
 import com.ascendiacore.gui.base.hint.model.HintValue;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 
 public final class Hint {
     public static final String RULE = " ";
+    public static final String GAP = " ";
+    private static final String GAP_MARK = "ascendia_core:hint_gap";
     private static final String PARAGRAPH = "\n\n";
     private static final String LINE = "\n";
 
@@ -22,6 +26,7 @@ public final class Hint {
     private Component derived = Component.empty();
     private Component intro = Component.empty();
     private List<HintValue> values = List.of();
+    private List<HintRow> rows = List.of();
     private Component warning = Component.empty();
     private Component danger = Component.empty();
     private Component requirement = Component.empty();
@@ -53,6 +58,15 @@ public final class Hint {
     public Hint values(List<HintValue> values) {
         this.values = values;
         return this;
+    }
+
+    public Hint rows(List<HintRow> rows) {
+        this.rows = rows;
+        return this;
+    }
+
+    public static boolean isGap(Style style, String segment) {
+        return GAP_MARK.equals(style.getInsertion()) && segment.equals(GAP);
     }
 
     public Hint warning(Component text) {
@@ -138,6 +152,7 @@ public final class Hint {
         for (HintValue value : values) {
             body.add(toValueLine(value));
         }
+        body.add(toRowLines());
         body.addAll(List.of(warning, danger, requirement, liveState));
         return dropBlank(body);
     }
@@ -148,6 +163,15 @@ public final class Hint {
             name.withStyle(ChatFormatting.UNDERLINE);
         }
         return CommonComponents.optionNameValue(name, value.text());
+    }
+
+    private Component toRowLines() {
+        MutableComponent lines = Component.empty();
+        for (HintRow row : rows) {
+            append(lines, LINE, Component.empty().append(row.caption())
+                    .append(Component.literal(GAP).withStyle(Style.EMPTY.withInsertion(GAP_MARK))).append(row.value()));
+        }
+        return lines;
     }
 
     private Component getRule() {
